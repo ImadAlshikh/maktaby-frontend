@@ -1,0 +1,214 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useCreateLawyerMutation } from "@/app/admin/hooks/usePeopleMutations";
+import { useTenantRolesQuery } from "@/app/admin/hooks/useTenantRolesQuery";
+import { useCasesQuery } from "@/app/admin/hooks/useCasesQuery";
+import { useAssignLawyerMutation } from "@/app/admin/hooks/useCaseTeamMutations";
+
+export default function CreateLawyerPage() {
+  const router = useRouter();
+  const createMutation = useCreateLawyerMutation();
+
+  const { data: roles } = useTenantRolesQuery();
+  const { data: cases } = useCasesQuery();
+  const assignLawyerMutation = useAssignLawyerMutation();
+
+  const [formData, setFormData] = useState({
+    name: "",
+    surname: "",
+    email: "",
+    password: "",
+    phone: "",
+    identityNo: "",
+    roleId: "",
+  });
+
+  const [selectedCases, setSelectedCases] = useState<string[]>([]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const created = await createMutation.mutateAsync({ user: formData });
+
+      // Assign lawyer to cases if any are selected
+      for (const caseId of selectedCases) {
+        await assignLawyerMutation.mutateAsync({
+          caseId,
+          lawyerId: created.id,
+        });
+      }
+
+      router.push(`/admin/dashboard/lawyers`);
+    } catch (error) {
+      console.error("Failed to create lawyer:", error);
+    }
+  };
+
+  return (
+    <div className='w-full px-6 py-6 space-y-8'>
+      {/* 🔹 Header */}
+      <div className='border-b border-gray-200 pb-4'>
+        <h1 className='text-3xl font-bold text-gray-900'>إضافة محامي جديد</h1>
+        <p className='text-sm text-gray-500 mt-1'>
+          أدخل بيانات المحامي لتسجيله في النظام
+        </p>
+      </div>
+
+      <form onSubmit={handleSubmit} className='space-y-10'>
+        {/* 🔹 Section */}
+        <div className='border border-gray-200 rounded-xl p-6 space-y-6'>
+          <h2 className='text-lg font-semibold text-gray-800'>
+            المعلومات الأساسية
+          </h2>
+
+          <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+            <input
+              required
+              placeholder='الاسم الأول'
+              className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+              value={formData.name}
+              onChange={(e) =>
+                setFormData({ ...formData, name: e.target.value })
+              }
+            />
+
+            <input
+              required
+              placeholder='اسم العائلة'
+              className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+              value={formData.surname}
+              onChange={(e) =>
+                setFormData({ ...formData, surname: e.target.value })
+              }
+            />
+          </div>
+
+          <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+            <input
+              required
+              type='email'
+              placeholder='البريد الإلكتروني'
+              className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+              value={formData.email}
+              onChange={(e) =>
+                setFormData({ ...formData, email: e.target.value })
+              }
+            />
+
+            <input
+              required
+              placeholder='رقم الهوية'
+              className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+              value={formData.identityNo}
+              onChange={(e) =>
+                setFormData({ ...formData, identityNo: e.target.value })
+              }
+            />
+          </div>
+
+          <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+            <input
+              required
+              placeholder='رقم الهاتف'
+              className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+              value={formData.phone}
+              onChange={(e) =>
+                setFormData({ ...formData, phone: e.target.value })
+              }
+            />
+
+            <input
+              required
+              type='password'
+              placeholder='كلمة المرور'
+              className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+              value={formData.password}
+              onChange={(e) =>
+                setFormData({ ...formData, password: e.target.value })
+              }
+            />
+          </div>
+
+          <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+            <select
+              required
+              className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+              value={formData.roleId}
+              onChange={(e) =>
+                setFormData({ ...formData, roleId: e.target.value })
+              }
+            >
+              <option value=''>اختر الصلاحية (الدور)</option>
+              {roles?.map((role) => (
+                <option key={role.id} value={role.id}>
+                  {role.name === "ADMIN"
+                    ? "مدير"
+                    : role.name === "LAWYER"
+                      ? "محامي"
+                      : role.name === "ASSISTANT"
+                        ? "مساعد"
+                        : role.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        {/* 🔹 Assignment Section */}
+        <div className='border border-gray-200 rounded-xl p-6 space-y-6'>
+          <h2 className='text-lg font-semibold text-gray-800'>
+            تعيين المهام والقضايا (اختياري)
+          </h2>
+
+          <div>
+            <label className='block text-sm font-medium text-gray-700 mb-1'>
+              القضايا المرتبطة
+            </label>
+            <select
+              multiple
+              className='w-full rounded-md border border-gray-300 px-3 py-2 h-32 focus:ring-2 focus:ring-indigo-500 outline-none'
+              value={selectedCases}
+              onChange={(e) => {
+                const values = Array.from(
+                  e.target.selectedOptions,
+                  (o) => o.value,
+                );
+                setSelectedCases(values);
+              }}
+            >
+              {cases?.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.title} ({c.caseNumber})
+                </option>
+              ))}
+            </select>
+            <p className='text-xs text-gray-500 mt-1'>
+              يمكنك تحديد أكثر من قضية بالضغط على زر Ctrl أو Cmd
+            </p>
+          </div>
+        </div>
+
+        {/* 🔹 Actions */}
+        <div className='flex justify-between items-center pt-6 border-t border-gray-200'>
+          <button
+            type='button'
+            onClick={() => router.back()}
+            className='px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50'
+          >
+            رجوع
+          </button>
+
+          <button
+            type='submit'
+            disabled={createMutation.isPending}
+            className='px-6 py-2.5 bg-indigo-600 text-white rounded-md hover:bg-indigo-700'
+          >
+            {createMutation.isPending ? "جاري الحفظ..." : "حفظ بيانات المحامي"}
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}
