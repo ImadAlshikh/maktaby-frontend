@@ -26,3 +26,7 @@ body {
 input {
   @apply rounded-lg p-2 outline-0 border border-indigo  ring-indigo focus:shadow-sm focus:shadow-indigo;
 }
+
+select {
+  @apply px-3 py-2;
+}
