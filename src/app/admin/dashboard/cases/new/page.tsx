@@ -35,7 +35,7 @@ export default function CreateCasePage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const created = await createMutation.mutateAsync(formData);
-    router.push(`/cases/${created.id}`);
+    router.push(`/admin/dashboard/cases/${created.id}`);
   };
 
   return (

@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { use } from "react";
+import { use, useState } from "react";
 import { useLawyerDetailQuery } from "@/app/admin/hooks/useLawyerDetailQuery";
 import { CaseStatusBadge } from "@/components/cases/CaseStatusBadge";
 import { CaseStatus } from "@/types";
+import { EditPersonModal } from "@/components/people/EditPersonModal";
 
 export default function LawyerDetailPage({
   params,
@@ -13,6 +14,7 @@ export default function LawyerDetailPage({
 }) {
   const { id } = use(params);
   const { data: lawyer, isLoading } = useLawyerDetailQuery(id);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
   if (isLoading)
     return <div className='p-8 text-center text-gray-500'>جاري التحميل...</div>;
@@ -29,25 +31,46 @@ export default function LawyerDetailPage({
     <div className='min-h-screen bg-gray-50 p-8'>
       {/* Header */}
       <div className='mb-8'>
-        <Link
-          href='/admin/dashboard/lawyers'
-          className='text-indigo-600 hover:text-indigo-800 font-medium mb-4 inline-flex items-center gap-2 transition-colors'
-        >
-          <svg
-            className='w-4 h-4 rotate-180'
-            fill='none'
-            viewBox='0 0 24 24'
-            stroke='currentColor'
+        <div className='flex justify-between items-start'>
+          <Link
+            href='/admin/dashboard/lawyers'
+            className='text-indigo-600 hover:text-indigo-800 font-medium mb-4 inline-flex items-center gap-2 transition-colors'
           >
-            <path
-              strokeLinecap='round'
-              strokeLinejoin='round'
-              strokeWidth={2}
-              d='M9 5l7 7-7 7'
-            />
-          </svg>
-          العودة إلى المحامين
-        </Link>
+            <svg
+              className='w-4 h-4 rotate-180'
+              fill='none'
+              viewBox='0 0 24 24'
+              stroke='currentColor'
+            >
+              <path
+                strokeLinecap='round'
+                strokeLinejoin='round'
+                strokeWidth={2}
+                d='M9 5l7 7-7 7'
+              />
+            </svg>
+            العودة إلى المحامين
+          </Link>
+          <button
+            onClick={() => setIsEditModalOpen(true)}
+            className='bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-50 shadow-sm transition-all flex items-center gap-2'
+          >
+            <svg
+              className='w-4 h-4'
+              fill='none'
+              viewBox='0 0 24 24'
+              stroke='currentColor'
+            >
+              <path
+                strokeLinecap='round'
+                strokeLinejoin='round'
+                strokeWidth={2}
+                d='M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z'
+              />
+            </svg>
+            تعديل البيانات
+          </button>
+        </div>
         <div className='flex items-center gap-5 mt-2'>
           {/* <div className="h-16 w-16 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl font-bold shadow-sm">
             {user?.name?.[0]?.toUpperCase() || "L"}
@@ -169,6 +192,13 @@ export default function LawyerDetailPage({
           )}
         </div>
       </div>
+      <EditPersonModal
+        isOpen={isEditModalOpen}
+        onClose={() => setIsEditModalOpen(false)}
+        type='lawyer'
+        id={id}
+        initialData={user}
+      />
     </div>
   );
 }

@@ -18,7 +18,7 @@ axiosInstance.interceptors.request.use((config) => {
 axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
-    // Enhance error with user-friendly message
+    // Attach a user-friendly Arabic message to every rejected error
     if (error.response) {
       error.userMessage = getErrorMessage(error);
     } else if (error.request) {

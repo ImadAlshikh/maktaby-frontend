@@ -1,5 +1,118 @@
+/* ============================================================
+   JUDICIAL EDITORIAL — Design Token Layer
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap");
+
 @import "tailwindcss";
 
+/* ——— Color Palette ——————————————————————————————————————— */
+:root {
+  /* Primary — Deep Navy */
+  --primary:                #1A2B4C;
+  --primary-dark:           #031636;
+  --primary-container:      #1A2B4C;
+  --on-primary:             #ffffff;
+  --on-primary-container:   #c8d6f5;
+
+  /* Secondary — Empire Gold */
+  --secondary:              #C5A059;
+  --secondary-container:    #ffdea5;
+  --on-secondary:           #3a2700;
+  --on-secondary-container: #3a2700;
+  --secondary-fixed:        #ffdea5;
+
+  /* Surface Tiers (light paper stack) */
+  --surface:                        #fafaf8;
+  --surface-container-lowest:       #ffffff;
+  --surface-container-low:          #f4f3ef;
+  --surface-container:              #eeecea;
+  --surface-container-high:         #e7e5e0;
+  --surface-container-highest:      #e0ddd8;
+  --on-surface:                     #1A2B4C;
+  --on-surface-variant:             #4a5568;
+
+  /* Outline */
+  --outline:                rgba(26, 43, 76, 0.25);
+  --outline-variant:        rgba(26, 43, 76, 0.15);
+
+  /* Error */
+  --error:                  #8c1d18;
+  --error-container:        #f9dedc;
+  --on-error-container:     #410e0b;
+
+  /* ——— Typography ——————————————————————————————————————— */
+  --font-display:           "Amiri", "Newsreader", serif;
+  --font-body:              "IBM Plex Sans Arabic", "Inter", sans-serif;
+
+  /* ——— Radius Scale ————————————————————————————————————— */
+  --radius-sm:   0.25rem;    /* 4px  */
+  --radius-md:   0.375rem;   /* 6px  */
+  --radius-lg:   0.75rem;    /* 12px */
+  --radius-xl:   1rem;       /* 16px */
+  --radius-2xl:  1.5rem;     /* 24px */
+
+  /* ——— Shadows (Ambient / "Whisper-quiet") ————————————— */
+  --shadow-sm:   0 2px 12px 0 rgba(26, 43, 76, 0.05);
+  --shadow-md:   0 4px 24px 0 rgba(26, 43, 76, 0.06);
+  --shadow-lg:   0 8px 40px 0 rgba(26, 43, 76, 0.08);
+
+  /* ——— Spacing aliases (kept for reference) ————————————— */
+  --spacing-6:  1.5rem;
+  --spacing-8:  2rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+}
+
+/* ——— Tailwind v4 Theme Extension ——————————————————————— */
+@theme inline {
+  /* Colors */
+  --color-primary:                   var(--primary);
+  --color-primary-dark:              var(--primary-dark);
+  --color-primary-container:         var(--primary-container);
+  --color-on-primary:                var(--on-primary);
+  --color-on-primary-container:      var(--on-primary-container);
+
+  --color-secondary:                 var(--secondary);
+  --color-secondary-container:       var(--secondary-container);
+  --color-on-secondary:              var(--on-secondary);
+  --color-on-secondary-container:    var(--on-secondary-container);
+  --color-secondary-fixed:           var(--secondary-fixed);
+
+  --color-surface:                   var(--surface);
+  --color-surface-lowest:            var(--surface-container-lowest);
+  --color-surface-low:               var(--surface-container-low);
+  --color-surface-container:         var(--surface-container);
+  --color-surface-high:              var(--surface-container-high);
+  --color-surface-highest:           var(--surface-container-highest);
+  --color-on-surface:                var(--on-surface);
+  --color-on-surface-variant:        var(--on-surface-variant);
+
+  --color-outline:                   var(--outline);
+  --color-outline-variant:           var(--outline-variant);
+
+  --color-error:                     var(--error);
+  --color-error-container:           var(--error-container);
+  --color-on-error-container:        var(--on-error-container);
+
+  /* Fonts */
+  --font-display:  var(--font-display);
+  --font-body:     var(--font-body);
+
+  /* Border-radius */
+  --radius-sm:  var(--radius-sm);
+  --radius-md:  var(--radius-md);
+  --radius-lg:  var(--radius-lg);
+  --radius-xl:  var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+
+  /* Shadows */
+  --shadow-sm:  var(--shadow-sm);
+  --shadow-md:  var(--shadow-md);
+  --shadow-lg:  var(--shadow-lg);
+}
+
+/* ——— Base Reset ————————————————————————————————————————— */
 html,
 body {
   height: 100%;
@@ -7,26 +120,166 @@ body {
   padding: 0;
 }
 
-:root {
-  --bg: #ffffff;
-  --bg-hover: #eeeeee;
-  --primary: #ef233c;
-  --primary-dark: #d80032;
-  --indigo: #2b2d42;
+body {
+  font-family: var(--font-body);
+  font-size: 0.875rem;        /* body-md */
+  color: var(--primary);
+  background-color: var(--surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@theme inline {
-  --color-bg: var(--bg);
-  --color-bg-hover: var(--bg-hover);
-  --color-primary: var(--primary);
-  --color-primary-dark: var(--primary-dark);
-  --color-indigo: var(--indigo);
-}
+/* ——— Form Controls — "Full Container" Style ————————————— */
 
-input {
-  @apply rounded-lg p-2 outline-0 border border-indigo  ring-indigo focus:shadow-sm focus:shadow-indigo;
-}
-
+/* Remove the old global rule conflict — inputs inherit per-component styles */
+input,
+textarea,
 select {
-  @apply px-3 py-2;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--primary);
+  background-color: var(--surface-container-lowest);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  padding: 0.625rem 0.875rem;
+  outline: none;
+  width: 100%;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 2px rgba(26, 43, 76, 0.04);
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: var(--outline);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15), 0 2px 4px rgba(26, 43, 76, 0.06);
+  background-color: var(--surface-container-lowest);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--on-surface-variant);
+  opacity: 0.5;
+}
+
+/* Custom Select Styling — RTL Optimized */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23C5A059'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 0.875rem center;
+  background-size: 1rem;
+  padding-left: 2.5rem;
+}
+
+/* ——— "Legal Seal" Gradient Utility ————————————————————— */
+.btn-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+  color: var(--on-primary);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0.625rem 1.25rem;
+  cursor: pointer;
+  transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 4px 16px rgba(26, 43, 76, 0.25);
+}
+
+.btn-seal:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px rgba(26, 43, 76, 0.3);
+}
+
+.btn-seal:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ——— "Ghost" Secondary Button ——————————————————————————— */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--secondary);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  border-radius: var(--radius-md);
+  padding: 0.625rem 1.25rem;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  border-color: rgba(197, 160, 89, 0.55);
+  color: var(--on-secondary-container);
+  background: rgba(197, 160, 89, 0.06);
+}
+
+.btn-ghost:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ——— Verdict Chip (Badge base) ————————————————————————— */
+.verdict-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: var(--radius-md);
+  padding: 0.1875rem 0.625rem;
+  font-family: var(--font-body);
+  font-size: 0.6875rem;     /* label-sm */
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* ——— Ambient Card ——————————————————————————————————————— */
+.card-ambient {
+  background: var(--surface-container-lowest);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+/* ——— Glassmorphism Panel —————————————————————————————— */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ——— Scrollbar Styling ————————————————————————————————— */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--outline-variant);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--outline);
 }

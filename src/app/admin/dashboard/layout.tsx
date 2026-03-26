@@ -10,11 +10,13 @@ export default function RootLayout({
 }>) {
   return (
     <ProtectedLayout>
-      <div className='w-full h-full flex'>
+      <div className='w-full h-screen flex overflow-hidden'>
         <Sidebar />
-        <div className='flex flex-col w-full h-full'>
+        <div className='flex flex-col flex-1 min-w-0'>
           <Header />
-          <main className='h-full p-4'>{children}</main>
+          <main className='flex-1 overflow-y-auto p-8'>
+            {children}
+          </main>
         </div>
       </div>
     </ProtectedLayout>

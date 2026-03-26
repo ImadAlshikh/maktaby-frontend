@@ -24,3 +24,38 @@ export const useCreateAssistantMutation = () => {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['assistants'] }),
   });
 };
+export const useUpdateClientMutation = (id: string) => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: any) =>
+      axios.patch(`/clients/${id}`, data).then((r) => r.data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["clients"] });
+      queryClient.invalidateQueries({ queryKey: ["clients", id] });
+    },
+  });
+};
+
+export const useUpdateLawyerMutation = (id: string) => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: any) =>
+      axios.patch(`/lawyers/${id}`, data).then((r) => r.data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["lawyers"] });
+      queryClient.invalidateQueries({ queryKey: ["lawyers", id] });
+    },
+  });
+};
+
+export const useUpdateAssistantMutation = (id: string) => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: any) =>
+      axios.patch(`/assistants/${id}`, data).then((r) => r.data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["assistants"] });
+      queryClient.invalidateQueries({ queryKey: ["assistants", id] });
+    },
+  });
+};

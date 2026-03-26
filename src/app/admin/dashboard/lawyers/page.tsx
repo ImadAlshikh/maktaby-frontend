@@ -8,10 +8,11 @@ import { useProfileQuery } from "@/app/admin/hooks/useProfileQuery";
 import { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function LawyersPage() {
   const [rowSelection, setRowSelection] = useState({});
-  const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const router = useRouter();
   const { data: profile } = useProfileQuery();
   const { data: lawyers, isLoading } = useLawyersQuery();
 
@@ -89,7 +90,7 @@ export default function LawyersPage() {
         </div>
         {isAdmin && (
           <button
-            onClick={() => setIsCreateOpen(true)}
+            onClick={() => router.push("/admin/dashboard/lawyers/new")}
             className='bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm transition-all focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 flex items-center gap-2'
           >
             <svg
@@ -122,14 +123,6 @@ export default function LawyersPage() {
           />
         )}
       </div>
-
-      {isAdmin && (
-        <CreatePersonModal
-          isOpen={isCreateOpen}
-          onClose={() => setIsCreateOpen(false)}
-          type='lawyer'
-        />
-      )}
     </div>
   );
 }

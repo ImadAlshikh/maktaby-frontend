@@ -8,13 +8,13 @@ import { useProfileQuery } from "@/app/admin/hooks/useProfileQuery";
 import { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function ClientsPage() {
   const [rowSelection, setRowSelection] = useState({});
-  const [isCreateOpen, setIsCreateOpen] = useState(false);
   const { data: profile } = useProfileQuery();
   const { data: clients, isLoading } = useClientsQuery(profile?.tenantId);
-
+  const router = useRouter();
   const isAdmin = profile?.tenantUsers[0].tenantRoles[0].role.name === "ADMIN";
 
   const columns = useMemo<ColumnDef<Client>[]>(
@@ -89,7 +89,7 @@ export default function ClientsPage() {
         </div>
         {isAdmin && (
           <button
-            onClick={() => setIsCreateOpen(true)}
+            onClick={() => router.push("/admin/dashboard/clients/new")}
             className='bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm transition-all focus:ring-2 focus:ring-amber-400 focus:ring-offset-2 flex items-center gap-2'
           >
             <svg
@@ -122,14 +122,6 @@ export default function ClientsPage() {
           />
         )}
       </div>
-
-      {isAdmin && (
-        <CreatePersonModal
-          isOpen={isCreateOpen}
-          onClose={() => setIsCreateOpen(false)}
-          type='client'
-        />
-      )}
     </div>
   );
 }

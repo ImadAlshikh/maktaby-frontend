@@ -29,25 +29,69 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div 
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+      {/* Tinted backdrop */}
+      <div
+        className="absolute inset-0"
+        style={{ background: "rgba(3, 22, 54, 0.6)", backdropFilter: "blur(4px)" }}
         onClick={onClose}
       />
-      
-      <div className="relative w-full max-w-lg rounded-xl bg-white shadow-xl flex flex-col max-h-[90vh]">
-        <div className="flex items-center justify-between p-6 border-b border-gray-100">
-          <h2 className="text-xl font-semibold text-gray-900">{title}</h2>
+
+      {/* Glassmorphism panel */}
+      <div
+        className="relative w-full max-w-lg flex flex-col"
+        style={{
+          background: "rgba(255, 255, 255, 0.92)",
+          backdropFilter: "blur(20px)",
+          WebkitBackdropFilter: "blur(20px)",
+          borderRadius: "var(--radius-2xl)",
+          boxShadow: "var(--shadow-lg)",
+          maxHeight: "90vh",
+          fontFamily: "var(--font-body)",
+        }}
+      >
+        {/* Header */}
+        <div
+          className="flex items-center justify-between"
+          style={{ padding: "1.5rem 1.75rem 1.25rem" }}
+        >
+          <h2
+            style={{
+              fontFamily: "var(--font-display)",
+              fontSize: "1.375rem",
+              color: "var(--primary)",
+              fontWeight: 700,
+              margin: 0,
+            }}
+          >
+            {title}
+          </h2>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors"
+            className="flex items-center justify-center w-8 h-8 transition-colors"
+            style={{
+              borderRadius: "var(--radius-md)",
+              color: "var(--on-surface-variant)",
+              border: "none",
+              background: "transparent",
+              cursor: "pointer",
+            }}
+            onMouseEnter={e => (e.currentTarget.style.background = "var(--surface-container-low)")}
+            onMouseLeave={e => (e.currentTarget.style.background = "transparent")}
           >
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
-        
-        <div className="p-6 overflow-y-auto">
+
+        {/* Subtle tonal separator */}
+        <div style={{ height: "1px", background: "var(--surface-container-high)", margin: "0 1.75rem" }} />
+
+        {/* Body */}
+        <div
+          className="overflow-y-auto"
+          style={{ padding: "1.5rem 1.75rem 2rem" }}
+        >
           {children}
         </div>
       </div>

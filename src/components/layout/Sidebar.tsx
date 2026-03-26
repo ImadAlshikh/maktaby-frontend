@@ -7,39 +7,55 @@ export default function Sidebar() {
   type Section = {
     name: string;
     route: string;
+    icon: string;
   };
-  const sections: Section[] = [
-    {
-      name: "الرئيسية",
-      route: "/admin/dashboard",
-    },
 
-    {
-      name: "المحامين",
-      route: "/admin/dashboard/lawyers",
-    },
-    {
-      name: "المساعدين",
-      route: "/admin/dashboard/assistants",
-    },
-    {
-      name: "القضايا",
-      route: "/admin/dashboard/cases",
-    },
-    {
-      name: "العملاء",
-      route: "/admin/dashboard/clients",
-    },
+  const sections: Section[] = [
+    { name: "الرئيسية",   route: "/admin/dashboard",            icon: "⊞" },
+    { name: "المحامين",   route: "/admin/dashboard/lawyers",    icon: "⚖" },
+    { name: "المساعدين",  route: "/admin/dashboard/assistants", icon: "👤" },
+    { name: "القضايا",    route: "/admin/dashboard/cases",      icon: "📁" },
+    { name: "العملاء",    route: "/admin/dashboard/clients",    icon: "🤝" },
+    { name: "الأدوار والصلاحيات", route: "/admin/dashboard/roles", icon: "🛡️" },
   ];
 
   return (
-    <div className='h-screen bg-white border-l border-gray-200 w-64 flex flex-col'>
-      <div className='p-6'>
-        <h2 className='text-indigo-600 font-bold text-3xl tracking-tight'>
+    <div
+      className='h-screen w-64 flex flex-col shrink-0'
+      style={{ background: "var(--primary)" }}
+    >
+      {/* Logo */}
+      <div className='px-7 py-7'>
+        <span
+          style={{
+            fontFamily: "var(--font-display)",
+            fontSize: "2rem",
+            color: "var(--secondary)",
+            letterSpacing: "-0.01em",
+            lineHeight: 1,
+          }}
+        >
           مكتبي
-        </h2>
+        </span>
+        <p
+          style={{
+            fontFamily: "var(--font-body)",
+            fontSize: "0.6875rem",
+            color: "var(--on-primary-container)",
+            marginTop: "0.25rem",
+            letterSpacing: "0.06em",
+            textTransform: "uppercase",
+          }}
+        >
+          Legal Management
+        </p>
       </div>
-      <div className='flex flex-col px-3 gap-1'>
+
+      {/* Divider line */}
+      <div style={{ height: "1px", background: "rgba(200,214,245,0.12)", margin: "0 1.5rem" }} />
+
+      {/* Navigation */}
+      <nav className='flex flex-col px-4 gap-1 mt-6 flex-1'>
         {sections.map((section) => {
           const isActive =
             pathname === section.route ||
@@ -50,16 +66,46 @@ export default function Sidebar() {
             <Link
               key={section.name}
               href={section.route}
-              className={`px-4 py-3 rounded-xl transition-all font-medium text-sm flex items-center ${
-                isActive
-                  ? "bg-indigo-50 text-indigo-700 font-semibold shadow-sm"
-                  : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
-              }`}
+              className='relative flex items-center gap-3 px-4 py-3 transition-all duration-200'
+              style={{
+                borderRadius: "var(--radius-lg)",
+                color: isActive ? "var(--secondary)" : "var(--on-primary-container)",
+                fontWeight: isActive ? 600 : 400,
+                fontSize: "0.9375rem",
+                background: isActive ? "rgba(197,160,89,0.1)" : "transparent",
+                fontFamily: "var(--font-body)",
+              }}
             >
+              {/* Gold accent bar (RTL: right edge) */}
+              {isActive && (
+                <span
+                  className='absolute right-0 top-2 bottom-2'
+                  style={{
+                    width: "3px",
+                    background: "var(--secondary)",
+                    borderRadius: "999px 0 0 999px",
+                  }}
+                />
+              )}
+              <span style={{ opacity: 0.7, fontSize: "1rem" }}>{section.icon}</span>
               {section.name}
             </Link>
           );
         })}
+      </nav>
+
+      {/* Footer */}
+      <div
+        className='px-6 py-5'
+        style={{
+          borderTop: "1px solid rgba(200,214,245,0.1)",
+          fontSize: "0.6875rem",
+          color: "var(--on-primary-container)",
+          opacity: 0.5,
+          fontFamily: "var(--font-body)",
+        }}
+      >
+        Maktaby © 2026
       </div>
     </div>
   );

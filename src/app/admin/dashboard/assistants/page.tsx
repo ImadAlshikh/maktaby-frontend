@@ -8,12 +8,13 @@ import { useProfileQuery } from "@/app/admin/hooks/useProfileQuery";
 import { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function AssistantsPage() {
   const [rowSelection, setRowSelection] = useState({});
-  const [isCreateOpen, setIsCreateOpen] = useState(false);
   const { data: profile } = useProfileQuery();
   const { data: assistants, isLoading } = useAssistantsQuery();
+  const router = useRouter();
 
   const isAdmin = profile?.tenantUsers[0].tenantRoles[0].role.name === "ADMIN";
 
@@ -89,7 +90,7 @@ export default function AssistantsPage() {
         </div>
         {isAdmin && (
           <button
-            onClick={() => setIsCreateOpen(true)}
+            onClick={() => router.push("/dashboard/admin/assistants/new")}
             className='bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm transition-all focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 flex items-center gap-2'
           >
             <svg
@@ -122,12 +123,6 @@ export default function AssistantsPage() {
           />
         )}
       </div>
-
-      <CreatePersonModal
-        isOpen={isCreateOpen}
-        onClose={() => setIsCreateOpen(false)}
-        type='assistant'
-      />
     </div>
   );
 }
