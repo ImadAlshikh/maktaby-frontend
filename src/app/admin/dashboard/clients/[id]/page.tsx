@@ -32,7 +32,7 @@ export default function ClientDetailPage({
         <div className='flex justify-between items-start'>
           <Link
             href='/admin/dashboard/clients'
-            className='text-indigo-600 hover:text-indigo-800 font-medium mb-4 inline-flex items-center gap-2 transition-colors'
+            className='text-primary hover:text-indigo-800 font-medium mb-4 inline-flex items-center gap-2 transition-colors'
           >
             <svg
               className='w-4 h-4 rotate-180'
@@ -108,7 +108,7 @@ export default function ClientDetailPage({
               </span>
               <a
                 href={`mailto:${client?.email}`}
-                className='text-gray-900 hover:text-indigo-600 transition-colors mt-1 block ltr'
+                className='text-gray-900 hover:text-primary transition-colors mt-1 block ltr'
               >
                 {client?.email}
               </a>
@@ -119,7 +119,7 @@ export default function ClientDetailPage({
               </span>
               <a
                 href={`tel:${client?.phone}`}
-                className='text-gray-900 hover:text-indigo-600 transition-colors mt-1 block ltr font-medium'
+                className='text-gray-900 hover:text-primary transition-colors mt-1 block ltr font-medium'
               >
                 {client?.phone || "—"}
               </a>
@@ -169,7 +169,7 @@ export default function ClientDetailPage({
                   <div>
                     <Link
                       href={`/admin/dashboard/cases/${c.id}`}
-                      className='font-medium text-gray-900 hover:text-indigo-600 transition-colors'
+                      className='font-medium text-gray-900 hover:text-primary transition-colors'
                     >
                       {c.title}
                     </Link>

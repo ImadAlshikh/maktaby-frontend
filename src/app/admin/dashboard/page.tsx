@@ -34,12 +34,6 @@ export default function Dashboard() {
             ملخص نشاط المكتب والقضايا الحالية
           </p>
         </div>
-        <Link
-          href='/admin/dashboard/cases'
-          className='bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 shadow-sm transition-colors'
-        >
-          عرض كل القضايا
-        </Link>
       </div>
 
       <div className='grid grid-cols-1 md:grid-cols-4 gap-4'>

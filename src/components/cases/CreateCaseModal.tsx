@@ -46,106 +46,122 @@ export function CreateCaseModal({ isOpen, onClose }: CreateCaseModalProps) {
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title='إضافة قضية جديدة'>
-      <form onSubmit={handleSubmit} className='space-y-4'>
-        <div>
-          <label className='block text-sm font-medium text-gray-700'>
-            عنوان القضية
-          </label>
-          <input
-            required
-            type='text'
-            className='mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
-            value={formData.title}
-            onChange={(e) =>
-              setFormData({ ...formData, title: e.target.value })
-            }
-          />
+      <form onSubmit={handleSubmit} className='flex flex-col gap-6'>
+        <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+          <div className='flex flex-col gap-1.5'>
+            <label className='block text-sm font-medium text-gray-700'>
+              عنوان القضية
+            </label>
+            <input
+              required
+              type='text'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              value={formData.title}
+              onChange={(e) =>
+                setFormData({ ...formData, title: e.target.value })
+              }
+            />
+          </div>
+
+          <div className='flex flex-col gap-1.5'>
+            <label className='block text-sm font-medium text-gray-700'>
+              رقم القضية
+            </label>
+            <input
+              type='text'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              value={formData.caseNumber}
+              onChange={(e) =>
+                setFormData({ ...formData, caseNumber: e.target.value })
+              }
+            />
+          </div>
+
+          <div className='flex flex-col gap-1.5'>
+            <label className='block text-sm font-medium text-gray-700'>
+              تصنيف القضية
+            </label>
+            <select
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              value={formData.category}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  category: e.target.value as CaseCategory,
+                })
+              }
+            >
+              {Object.values(CaseCategory).map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className='flex flex-col gap-1.5'>
+            <label className='block text-sm font-medium text-gray-700'>
+              العميل
+            </label>
+            <select
+              required
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              value={formData.clientId}
+              onChange={(e) =>
+                setFormData({ ...formData, clientId: e.target.value })
+              }
+            >
+              <option value=''>اختر عميلاً</option>
+              {clients?.map((client) => (
+                <option key={client.id} value={client.id}>
+                  {client.user.name} {client.user.surname}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className='flex flex-col gap-1.5'>
+            <label className='block text-sm font-medium text-gray-700'>
+              المحكمة
+            </label>
+            <select
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              value={formData.courtId}
+              onChange={(e) =>
+                setFormData({ ...formData, courtId: e.target.value })
+              }
+            >
+              <option value=''>اختر محكمة (اختياري)</option>
+              {courts?.map((court) => (
+                <option key={court.id} value={court.id}>
+                  {court.name} - {court.city}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className='flex flex-col gap-1.5'>
+            <label className='block text-sm font-medium text-gray-700'>
+              الخصم
+            </label>
+            <input
+              type='text'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              value={formData.defendant}
+              onChange={(e) =>
+                setFormData({ ...formData, defendant: e.target.value })
+              }
+            />
+          </div>
         </div>
 
-        <div>
-          <label className='block text-sm font-medium text-gray-700'>
-            رقم القضية
-          </label>
-          <input
-            type='text'
-            className='mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
-            value={formData.caseNumber}
-            onChange={(e) =>
-              setFormData({ ...formData, caseNumber: e.target.value })
-            }
-          />
-        </div>
-
-        <div>
-          <label className='block text-sm font-medium text-gray-700'>
-            تصنيف القضية
-          </label>
-          <select
-            className='mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
-            value={formData.category}
-            onChange={(e) =>
-              setFormData({
-                ...formData,
-                category: e.target.value as CaseCategory,
-              })
-            }
-          >
-            {Object.values(CaseCategory).map((cat) => (
-              <option key={cat} value={cat}>
-                {cat}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label className='block text-sm font-medium text-gray-700'>
-            العميل
-          </label>
-          <select
-            required
-            className='mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
-            value={formData.clientId}
-            onChange={(e) =>
-              setFormData({ ...formData, clientId: e.target.value })
-            }
-          >
-            <option value=''>اختر عميلاً</option>
-            {clients?.map((client) => (
-              <option key={client.id} value={client.id}>
-                {client.user.name} {client.user.surname}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label className='block text-sm font-medium text-gray-700'>
-            المحكمة
-          </label>
-          <select
-            className='mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
-            value={formData.courtId}
-            onChange={(e) =>
-              setFormData({ ...formData, courtId: e.target.value })
-            }
-          >
-            <option value=''>اختر محكمة (اختياري)</option>
-            {courts?.map((court) => (
-              <option key={court.id} value={court.id}>
-                {court.name} - {court.city}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
+        <div className='flex flex-col gap-1.5'>
           <label className='block text-sm font-medium text-gray-700'>
             المحامون المكلفون
           </label>
           <select
             multiple
-            className='mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+            className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
             value={formData.lawyerIds}
             onChange={(e) => {
               const options = Array.from(
@@ -166,27 +182,13 @@ export function CreateCaseModal({ isOpen, onClose }: CreateCaseModalProps) {
           </p>
         </div>
 
-        <div>
-          <label className='block text-sm font-medium text-gray-700'>
-            الخصم
-          </label>
-          <input
-            type='text'
-            className='mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
-            value={formData.defendant}
-            onChange={(e) =>
-              setFormData({ ...formData, defendant: e.target.value })
-            }
-          />
-        </div>
-
-        <div>
+        <div className='flex flex-col gap-1.5'>
           <label className='block text-sm font-medium text-gray-700'>
             وصف القضية
           </label>
           <textarea
             rows={3}
-            className='mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+            className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
             value={formData.description}
             onChange={(e) =>
               setFormData({ ...formData, description: e.target.value })
@@ -205,7 +207,7 @@ export function CreateCaseModal({ isOpen, onClose }: CreateCaseModalProps) {
           <button
             type='submit'
             disabled={createMutation.isPending}
-            className='px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-md hover:bg-indigo-700 shadow-[0_4px_14px_0_rgb(0,118,255,39%)] transition-transform hover:-translate-y-0.5'
+            className='px-4 py-2 text-sm font-medium text-white bg-primary rounded-md hover:bg-primary-dark shadow-[0_4px_14px_0_rgb(0,118,255,39%)] transition-transform hover:-translate-y-0.5'
           >
             {createMutation.isPending ? "جاري الإضافة..." : "حفظ القضية"}
           </button>

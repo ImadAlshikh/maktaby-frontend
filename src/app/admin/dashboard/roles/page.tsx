@@ -1,6 +1,10 @@
 "use client";
 
-import { useTenantRolesQuery, useCreateRoleMutation, useDeleteRoleMutation } from "@/app/admin/hooks/useRBAC";
+import {
+  useTenantRolesQuery,
+  useCreateRoleMutation,
+  useDeleteRoleMutation,
+} from "@/app/admin/hooks/useRBAC";
 import Table from "@/components/common/Table";
 import { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
@@ -11,7 +15,7 @@ export default function RolesPage() {
   const { data: roles, isLoading } = useTenantRolesQuery();
   const createRole = useCreateRoleMutation();
   const deleteRole = useDeleteRoleMutation();
-  
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [newRoleName, setNewRoleName] = useState("");
 
@@ -23,7 +27,7 @@ export default function RolesPage() {
         cell: ({ row }) => (
           <Link
             href={`/admin/dashboard/roles/${row.original.id}`}
-            className='font-semibold text-indigo-600 hover:text-indigo-800 transition-colors'
+            className='font-semibold text-primary hover:text-indigo-800 transition-colors'
           >
             {row.original.name}
           </Link>
@@ -74,17 +78,29 @@ export default function RolesPage() {
     <div className='w-full flex flex-col gap-6 p-6'>
       <div className='flex justify-between items-center'>
         <div>
-          <h1 className='text-3xl font-bold text-gray-900'>الأدوار والصلاحيات</h1>
+          <h1 className='text-3xl font-bold text-gray-900'>
+            الأدوار والصلاحيات
+          </h1>
           <p className='text-gray-500 mt-1 text-sm'>
             إدارة أدوار المستخدمين وتخصيص الصلاحيات لكل دور
           </p>
         </div>
         <button
           onClick={() => setIsModalOpen(true)}
-          className='bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm transition-all flex items-center gap-2'
+          className='bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm transition-all flex items-center gap-2'
         >
-          <svg className='w-5 h-5' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
-            <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M12 4v16m8-8H4' />
+          <svg
+            className='w-5 h-5'
+            fill='none'
+            viewBox='0 0 24 24'
+            stroke='currentColor'
+          >
+            <path
+              strokeLinecap='round'
+              strokeLinejoin='round'
+              strokeWidth={2}
+              d='M12 4v16m8-8H4'
+            />
           </svg>
           إنشاء دور جديد
         </button>
@@ -102,10 +118,14 @@ export default function RolesPage() {
       {isModalOpen && (
         <div className='fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4'>
           <div className='bg-white rounded-xl shadow-xl w-full max-w-md p-6 animate-in fade-in zoom-in duration-200'>
-            <h3 className='text-xl font-bold text-gray-900 mb-4'>إنشاء دور جديد</h3>
+            <h3 className='text-xl font-bold text-gray-900 mb-4'>
+              إنشاء دور جديد
+            </h3>
             <div className='space-y-4'>
               <div>
-                <label className='block text-sm font-medium text-gray-700 mb-1'>اسم الدور</label>
+                <label className='block text-sm font-medium text-gray-700 mb-1'>
+                  اسم الدور
+                </label>
                 <input
                   type='text'
                   value={newRoleName}
@@ -118,7 +138,7 @@ export default function RolesPage() {
                 <button
                   onClick={handleCreateRole}
                   disabled={createRole.isPending || !newRoleName.trim()}
-                  className='flex-1 bg-indigo-600 text-white py-2 rounded-lg font-medium hover:bg-indigo-700 transition-all disabled:opacity-50'
+                  className='flex-1 bg-primary text-white py-2 rounded-lg font-medium hover:bg-primary-dark transition-all disabled:opacity-50'
                 >
                   {createRole.isPending ? "جاري الإنشاء..." : "إنشاء الدور"}
                 </button>

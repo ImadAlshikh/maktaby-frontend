@@ -39,7 +39,7 @@ export default function CasesPage() {
           <div className='min-w-[150px] max-w-[300px]'>
             <Link
               href={`/admin/dashboard/cases/${row.original.id}`}
-              className='hover:text-indigo-600 font-medium transition-colors break-words line-clamp-2'
+              className='hover:text-primary font-medium transition-colors wrap-break-word line-clamp-2'
             >
               {row.original.title}
             </Link>
@@ -50,7 +50,7 @@ export default function CasesPage() {
         accessorKey: "client",
         header: "العميل",
         cell: ({ row }) => (
-          <div className='truncate max-w-[200px] hover:text-indigo-700'>
+          <div className='truncate max-w-[200px] hover:text-primary-dark'>
             <Link href={`/admin/dashboard/clients/${row.original.client?.id}`}>
               {row.original.client
                 ? `${row.original.client.name} ${row.original.client.surname || ""}`
@@ -96,7 +96,7 @@ export default function CasesPage() {
               <Link
                 href={`/admin/dashboard/lawyers/${lawyer.id}`}
                 key={lawyer.id}
-                className='text-xs bg-gray-100 text-gray-700 hover:text-indigo-700 px-2 py-1 rounded-md max-w-full truncate'
+                className='text-xs bg-gray-100 text-gray-700 hover:text-primary-dark px-2 py-1 rounded-md max-w-full truncate'
               >
                 {lawyer.name} {lawyer.surname}
               </Link>
@@ -123,7 +123,7 @@ export default function CasesPage() {
 
         <button
           onClick={() => router.push("/admin/dashboard/cases/new")}
-          className='bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm transition-all focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 flex items-center gap-2'
+          className='bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm transition-all focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 flex items-center gap-2'
         >
           <svg
             className='w-5 h-5'

@@ -14,7 +14,6 @@ export default function CreateClientPage() {
     email: "",
     phone: "",
     identityNo: "",
-    password: "",
   });
 
   const [error, setError] = useState("");
@@ -48,9 +47,9 @@ export default function CreateClientPage() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className='space-y-10'>
+      <form onSubmit={handleSubmit} className='flex flex-col gap-6'>
         {/* 🔹 Section */}
-        <div className='border border-gray-200 rounded-xl p-6 space-y-6'>
+        <div className='border border-gray-200 rounded-xl p-6 flex flex-col gap-4'>
           <h2 className='text-lg font-semibold text-gray-800'>
             المعلومات الأساسية
           </h2>
@@ -73,8 +72,8 @@ export default function CreateClientPage() {
           )}
 
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-            <div>
-              <label className='block text-sm font-medium text-gray-700 mb-1'>
+            <div className='flex flex-col gap-1.5'>
+              <label className='block text-sm font-medium text-gray-700'>
                 الاسم الأول
               </label>
               <input
@@ -88,8 +87,8 @@ export default function CreateClientPage() {
               />
             </div>
 
-            <div>
-              <label className='block text-sm font-medium text-gray-700 mb-1'>
+            <div className='flex flex-col gap-1.5'>
+              <label className='block text-sm font-medium text-gray-700'>
                 اسم العائلة
               </label>
               <input
@@ -102,46 +101,9 @@ export default function CreateClientPage() {
                 }
               />
             </div>
-          </div>
 
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-            <div>
-              <label className='block text-sm font-medium text-gray-700 mb-1'>
-                رقم الهاتف
-              </label>
-              <input
-                required
-                type='tel'
-                placeholder='رقم الهاتف (+966...)'
-                dir='ltr'
-                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none text-left'
-                value={formData.phone}
-                onChange={(e) =>
-                  setFormData({ ...formData, phone: e.target.value })
-                }
-              />
-            </div>
-
-            <div>
-              <label className='block text-sm font-medium text-gray-700 mb-1'>
-                رقم الهوية
-              </label>
-              <input
-                required
-                placeholder='رقم الهوية'
-                dir='ltr'
-                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none text-left'
-                value={formData.identityNo}
-                onChange={(e) =>
-                  setFormData({ ...formData, identityNo: e.target.value })
-                }
-              />
-            </div>
-          </div>
-
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-            <div>
-              <label className='block text-sm font-medium text-gray-700 mb-1'>
+            <div className='flex flex-col gap-1.5'>
+              <label className='block text-sm font-medium text-gray-700'>
                 البريد الإلكتروني
               </label>
               <input
@@ -157,17 +119,35 @@ export default function CreateClientPage() {
               />
             </div>
 
-            <div>
-              <label className='block text-sm font-medium text-gray-700 mb-1'>
-                كلمة المرور
+            <div className='flex flex-col gap-1.5'>
+              <label className='block text-sm font-medium text-gray-700'>
+                رقم الهاتف
               </label>
               <input
-                type='password'
-                placeholder='اختياري — ستُرسل تلقائياً'
-                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
-                value={formData.password}
+                required
+                type='tel'
+                placeholder='رقم الهاتف (+966...)'
+                dir='ltr'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none text-left'
+                value={formData.phone}
                 onChange={(e) =>
-                  setFormData({ ...formData, password: e.target.value })
+                  setFormData({ ...formData, phone: e.target.value })
+                }
+              />
+            </div>
+
+            <div className='flex flex-col gap-1.5'>
+              <label className='block text-sm font-medium text-gray-700'>
+                رقم الهوية
+              </label>
+              <input
+                required
+                placeholder='رقم الهوية'
+                dir='ltr'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none text-left'
+                value={formData.identityNo}
+                onChange={(e) =>
+                  setFormData({ ...formData, identityNo: e.target.value })
                 }
               />
             </div>
@@ -187,7 +167,7 @@ export default function CreateClientPage() {
           <button
             type='submit'
             disabled={createMutation.isPending}
-            className='px-6 py-2.5 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 disabled:opacity-50'
+            className='px-6 py-2.5 bg-primary text-white rounded-md hover:bg-primary-dark disabled:opacity-50'
           >
             {createMutation.isPending ? "جاري الإضافة..." : "حفظ العميل"}
           </button>

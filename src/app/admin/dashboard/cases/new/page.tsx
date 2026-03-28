@@ -48,135 +48,157 @@ export default function CreateCasePage() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className='space-y-10'>
+      <form onSubmit={handleSubmit} className='flex flex-col gap-6'>
         {/* 🔹 Section */}
-        <div className='border border-gray-200 rounded-xl p-6 space-y-6'>
+        <div className='border border-gray-200 rounded-xl p-6 flex flex-col gap-4'>
           <h2 className='text-lg font-semibold text-gray-800'>
             المعلومات الأساسية
           </h2>
 
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-            <input
-              required
-              placeholder='عنوان القضية'
-              className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
-              value={formData.title}
-              onChange={(e) =>
-                setFormData({ ...formData, title: e.target.value })
-              }
-            />
+            <div className='flex flex-col gap-1.5'>
+              <label className='block text-sm font-medium text-gray-700'>عنوان القضية</label>
+              <input
+                required
+                placeholder='عنوان القضية'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+                value={formData.title}
+                onChange={(e) =>
+                  setFormData({ ...formData, title: e.target.value })
+                }
+              />
+            </div>
 
-            <input
-              placeholder='رقم القضية'
-              className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
-              value={formData.caseNumber}
-              onChange={(e) =>
-                setFormData({ ...formData, caseNumber: e.target.value })
-              }
-            />
-          </div>
+            <div className='flex flex-col gap-1.5'>
+              <label className='block text-sm font-medium text-gray-700'>رقم القضية</label>
+              <input
+                placeholder='رقم القضية'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+                value={formData.caseNumber}
+                onChange={(e) =>
+                  setFormData({ ...formData, caseNumber: e.target.value })
+                }
+              />
+            </div>
 
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-            <select
-              className='w-full rounded-md border border-gray-300 px-3 py-2'
-              value={formData.category}
-              onChange={(e) =>
-                setFormData({
-                  ...formData,
-                  category: e.target.value as CaseCategory,
-                })
-              }
-            >
-              {Object.values(CaseCategory).map((cat) => (
-                <option key={cat} value={cat}>
-                  {caseCategoryLabels[cat]}
-                </option>
-              ))}
-            </select>
+            <div className='flex flex-col gap-1.5'>
+              <label className='block text-sm font-medium text-gray-700'>تصنيف القضية</label>
+              <select
+                className='w-full rounded-md border border-gray-300 px-3 py-2'
+                value={formData.category}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    category: e.target.value as CaseCategory,
+                  })
+                }
+              >
+                {Object.values(CaseCategory).map((cat) => (
+                  <option key={cat} value={cat}>
+                    {caseCategoryLabels[cat]}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-            <input
-              placeholder='الخصم'
-              className='w-full rounded-md border border-gray-300 px-3 py-2'
-              value={formData.defendant}
-              onChange={(e) =>
-                setFormData({ ...formData, defendant: e.target.value })
-              }
-            />
+            <div className='flex flex-col gap-1.5'>
+              <label className='block text-sm font-medium text-gray-700'>الخصم</label>
+              <input
+                placeholder='الخصم'
+                className='w-full rounded-md border border-gray-300 px-3 py-2'
+                value={formData.defendant}
+                onChange={(e) =>
+                  setFormData({ ...formData, defendant: e.target.value })
+                }
+              />
+            </div>
           </div>
         </div>
 
         {/* 🔹 Section */}
-        <div className='border border-gray-200 rounded-xl p-6 space-y-6'>
+        <div className='border border-gray-200 rounded-xl p-6 flex flex-col gap-4'>
           <h2 className='text-lg font-semibold text-gray-800'>
             الأطراف والعلاقات
           </h2>
 
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-            <select
-              required
-              className='w-full rounded-md border border-gray-300 px-3 py-2'
-              value={formData.clientId}
-              onChange={(e) =>
-                setFormData({ ...formData, clientId: e.target.value })
-              }
-            >
-              <option value=''>اختر عميل</option>
-              {clients?.map((client) => (
-                <option key={client.id} value={client.id}>
-                  {client.name} {client.surname}
-                </option>
-              ))}
-            </select>
+            <div className='flex flex-col gap-1.5'>
+              <label className='block text-sm font-medium text-gray-700'>موكل القضية</label>
+              <select
+                required
+                className='w-full rounded-md border border-gray-300 px-3 py-2'
+                value={formData.clientId}
+                onChange={(e) =>
+                  setFormData({ ...formData, clientId: e.target.value })
+                }
+              >
+                <option value=''>اختر عميل</option>
+                {clients?.map((client) => (
+                  <option key={client.id} value={client.id}>
+                    {client.name} {client.surname}
+                  </option>
+                ))}
+              </select>
+            </div>
 
+            <div className='flex flex-col gap-1.5'>
+              <label className='block text-sm font-medium text-gray-700'>المحكمة</label>
+              <select
+                className='w-full rounded-md border border-gray-300 px-3 py-2'
+                value={formData.courtId}
+                onChange={(e) =>
+                  setFormData({ ...formData, courtId: e.target.value })
+                }
+              >
+                <option value=''>محكمة (اختياري)</option>
+                {courts?.map((court) => (
+                  <option key={court.id} value={court.id}>
+                    {court.name} - {court.city}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className='flex flex-col gap-1.5 md:col-span-2'>
+            <label className='block text-sm font-medium text-gray-700'>المحامون المكلفون</label>
             <select
-              className='w-full rounded-md border border-gray-300 px-3 py-2'
-              value={formData.courtId}
-              onChange={(e) =>
-                setFormData({ ...formData, courtId: e.target.value })
-              }
+              multiple
+              className='w-full rounded-md border border-gray-300 px-3 py-2 h-36'
+              value={formData.lawyerIds}
+              onChange={(e) => {
+                const values = Array.from(
+                  e.target.selectedOptions,
+                  (o) => o.value,
+                );
+                setFormData({ ...formData, lawyerIds: values });
+              }}
             >
-              <option value=''>محكمة (اختياري)</option>
-              {courts?.map((court) => (
-                <option key={court.id} value={court.id}>
-                  {court.name} - {court.city}
+              {lawyers?.map((lawyer) => (
+                <option key={lawyer.id} value={lawyer.id}>
+                  {lawyer.user.name} {lawyer.user.surname}
                 </option>
               ))}
             </select>
           </div>
-
-          <select
-            multiple
-            className='w-full rounded-md border border-gray-300 px-3 py-2 h-36'
-            value={formData.lawyerIds}
-            onChange={(e) => {
-              const values = Array.from(
-                e.target.selectedOptions,
-                (o) => o.value,
-              );
-              setFormData({ ...formData, lawyerIds: values });
-            }}
-          >
-            {lawyers?.map((lawyer) => (
-              <option key={lawyer.id} value={lawyer.id}>
-                {lawyer.user.name} {lawyer.user.surname}
-              </option>
-            ))}
-          </select>
         </div>
 
         {/* 🔹 Section */}
-        <div className='border border-gray-200 rounded-xl p-6 space-y-4'>
+        <div className='border border-gray-200 rounded-xl p-6 flex flex-col gap-4'>
           <h2 className='text-lg font-semibold text-gray-800'>تفاصيل إضافية</h2>
 
-          <textarea
-            rows={4}
-            placeholder='وصف القضية...'
-            className='w-full rounded-md border border-gray-300 px-3 py-2'
-            value={formData.description}
-            onChange={(e) =>
-              setFormData({ ...formData, description: e.target.value })
-            }
-          />
+          <div className='flex flex-col gap-1.5'>
+            <label className='block text-sm font-medium text-gray-700'>وصف القضية</label>
+            <textarea
+              rows={4}
+              placeholder='وصف القضية...'
+              className='w-full rounded-md border border-gray-300 px-3 py-2'
+              value={formData.description}
+              onChange={(e) =>
+                setFormData({ ...formData, description: e.target.value })
+              }
+            />
+          </div>
         </div>
 
         {/* 🔹 Actions */}
@@ -192,7 +214,7 @@ export default function CreateCasePage() {
           <button
             type='submit'
             disabled={createMutation.isPending}
-            className='px-6 py-2.5 bg-indigo-600 text-white rounded-md hover:bg-indigo-700'
+            className='px-6 py-2.5 bg-primary text-white rounded-md hover:bg-primary-dark'
           >
             {createMutation.isPending ? "جاري الحفظ..." : "حفظ القضية"}
           </button>

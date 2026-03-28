@@ -34,7 +34,7 @@ export default function AssistantDetailPage({
         <div className='flex justify-between items-start'>
           <Link
             href='/admin/dashboard/assistants'
-            className='text-indigo-600 hover:text-indigo-800 font-medium mb-4 inline-flex items-center gap-2 transition-colors'
+            className='text-primary hover:text-indigo-800 font-medium mb-4 inline-flex items-center gap-2 transition-colors'
           >
             <svg
               className='w-4 h-4 rotate-180'
@@ -110,7 +110,7 @@ export default function AssistantDetailPage({
               </span>
               <a
                 href={`mailto:${user?.email}`}
-                className='text-gray-900 hover:text-indigo-600 transition-colors mt-1 block ltr'
+                className='text-gray-900 hover:text-primary transition-colors mt-1 block ltr'
               >
                 {user?.email}
               </a>
@@ -121,7 +121,7 @@ export default function AssistantDetailPage({
               </span>
               <a
                 href={`tel:${user?.phone}`}
-                className='text-gray-900 hover:text-indigo-600 transition-colors mt-1 block ltr font-medium'
+                className='text-gray-900 hover:text-primary transition-colors mt-1 block ltr font-medium'
               >
                 {user?.phone || "—"}
               </a>
@@ -172,7 +172,7 @@ export default function AssistantDetailPage({
                   <div>
                     <Link
                       href={`/admin/dashboard/cases/${assignment.case?.id}`}
-                      className='font-medium text-gray-900 hover:text-indigo-600 transition-colors'
+                      className='font-medium text-gray-900 hover:text-primary transition-colors'
                     >
                       {assignment.case?.title}
                     </Link>

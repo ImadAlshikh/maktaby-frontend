@@ -81,7 +81,7 @@ export function AddMemberModal({ isOpen, onClose }: AddMemberModalProps) {
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title='إضافة عضو جديد للمكتب'>
-      <form onSubmit={handleSubmit} className='space-y-4'>
+      <form onSubmit={handleSubmit} className='flex flex-col gap-6'>
         {error && (
           <div className='bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm flex items-start gap-3'>
             <svg
@@ -101,9 +101,9 @@ export function AddMemberModal({ isOpen, onClose }: AddMemberModalProps) {
 
         <h3 className='font-semibold text-gray-900'>بيانات العضو الجديد</h3>
 
-        <div className='grid grid-cols-2 gap-4'>
-          <div>
-            <label className='block text-sm font-medium text-gray-700 mb-1'>
+        <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+          <div className='flex flex-col gap-1.5'>
+            <label className='block text-sm font-medium text-gray-700'>
               الاسم الأول
             </label>
             <input
@@ -116,8 +116,8 @@ export function AddMemberModal({ isOpen, onClose }: AddMemberModalProps) {
               placeholder='أحمد'
             />
           </div>
-          <div>
-            <label className='block text-sm font-medium text-gray-700 mb-1'>
+          <div className='flex flex-col gap-1.5'>
+            <label className='block text-sm font-medium text-gray-700'>
               اسم العائلة
             </label>
             <input
@@ -130,26 +130,24 @@ export function AddMemberModal({ isOpen, onClose }: AddMemberModalProps) {
               placeholder='الأحمد'
             />
           </div>
-        </div>
 
-        <div>
-          <label className='block text-sm font-medium text-gray-700 mb-1'>
-            البريد الإلكتروني
-          </label>
-          <input
-            required
-            name='email'
-            type='email'
-            value={form.email}
-            onChange={handleChange}
-            className='block w-full rounded-md border border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-3 py-2'
-            placeholder='example@email.com'
-          />
-        </div>
+          <div className='flex flex-col gap-1.5 md:col-span-2'>
+            <label className='block text-sm font-medium text-gray-700'>
+              البريد الإلكتروني
+            </label>
+            <input
+              required
+              name='email'
+              type='email'
+              value={form.email}
+              onChange={handleChange}
+              className='block w-full rounded-md border border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-3 py-2'
+              placeholder='example@email.com'
+            />
+          </div>
 
-        <div className='grid grid-cols-2 gap-4'>
-          <div>
-            <label className='block text-sm font-medium text-gray-700 mb-1'>
+          <div className='flex flex-col gap-1.5'>
+            <label className='block text-sm font-medium text-gray-700'>
               رقم الهاتف
             </label>
             <input
@@ -162,8 +160,8 @@ export function AddMemberModal({ isOpen, onClose }: AddMemberModalProps) {
               placeholder='+966501234567'
             />
           </div>
-          <div>
-            <label className='block text-sm font-medium text-gray-700 mb-1'>
+          <div className='flex flex-col gap-1.5'>
+            <label className='block text-sm font-medium text-gray-700'>
               رقم الهوية
             </label>
             <input
@@ -176,11 +174,9 @@ export function AddMemberModal({ isOpen, onClose }: AddMemberModalProps) {
               placeholder='1234567890'
             />
           </div>
-        </div>
 
-        <div className='grid grid-cols-2 gap-4'>
-          <div>
-            <label className='block text-sm font-medium text-gray-700 mb-1'>
+          <div className='flex flex-col gap-1.5'>
+            <label className='block text-sm font-medium text-gray-700'>
               كلمة المرور
             </label>
             <input
@@ -193,8 +189,8 @@ export function AddMemberModal({ isOpen, onClose }: AddMemberModalProps) {
               placeholder='••••••••'
             />
           </div>
-          <div>
-            <label className='block text-sm font-medium text-gray-700 mb-1'>
+          <div className='flex flex-col gap-1.5'>
+            <label className='block text-sm font-medium text-gray-700'>
               تأكيد كلمة المرور
             </label>
             <input
@@ -220,7 +216,7 @@ export function AddMemberModal({ isOpen, onClose }: AddMemberModalProps) {
           <button
             type='submit'
             disabled={addMemberMutation.isPending}
-            className='px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center gap-2'
+            className='px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-primary-dark transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center gap-2'
           >
             {addMemberMutation.isPending && (
               <svg

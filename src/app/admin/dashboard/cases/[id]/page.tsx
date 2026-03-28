@@ -51,12 +51,16 @@ export default function CaseDetailsPage({
   const [fileToUpload, setFileToUpload] = useState<File | null>(null);
   const [fileTitle, setFileTitle] = useState("");
   const [uploadPreviewUrl, setUploadPreviewUrl] = useState<string | null>(null);
-  const [uploadTextPreview, setUploadTextPreview] = useState<string | null>(null);
+  const [uploadTextPreview, setUploadTextPreview] = useState<string | null>(
+    null,
+  );
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // File View Preview State
   const [previewFile, setPreviewFile] = useState<any | null>(null);
-  const [previewTextContent, setPreviewTextContent] = useState<string | null>(null);
+  const [previewTextContent, setPreviewTextContent] = useState<string | null>(
+    null,
+  );
 
   const { data: profile } = useProfileQuery();
   const uploadFile = useUploadCaseFileMutation();
@@ -207,7 +211,7 @@ export default function CaseDetailsPage({
       <div className='mb-8'>
         <Link
           href='/admin/dashboard/cases'
-          className='text-indigo-600 hover:text-indigo-800 font-medium mb-4 inline-flex items-center gap-2 transition-colors'
+          className='text-primary hover:text-indigo-800 font-medium mb-4 inline-flex items-center gap-2 transition-colors'
         >
           <span>&rarr;</span>
           <span>العودة إلى القضايا</span>
@@ -268,7 +272,7 @@ export default function CaseDetailsPage({
             onClick={() => setActiveTab("overview")}
             className={`px-6 py-3 font-medium text-sm rounded-t-lg transition-colors ${
               activeTab === "overview"
-                ? "bg-white text-indigo-700 border-b-2 border-indigo-600 shadow-sm"
+                ? "bg-white text-primary-dark border-b-2 border-primary shadow-sm"
                 : "text-gray-600 hover:text-gray-900 hover:bg-white/50"
             }`}
           >
@@ -278,7 +282,7 @@ export default function CaseDetailsPage({
             onClick={() => setActiveTab("files")}
             className={`px-6 py-3 font-medium text-sm rounded-t-lg transition-colors flex items-center gap-2 ${
               activeTab === "files"
-                ? "bg-white text-indigo-700 border-b-2 border-indigo-600 shadow-sm"
+                ? "bg-white text-primary-dark border-b-2 border-primary shadow-sm"
                 : "text-gray-600 hover:text-gray-900 hover:bg-white/50"
             }`}
           >
@@ -291,7 +295,7 @@ export default function CaseDetailsPage({
             onClick={() => setActiveTab("team")}
             className={`px-6 py-3 font-medium text-sm rounded-t-lg transition-colors flex items-center gap-2 ${
               activeTab === "team"
-                ? "bg-white text-indigo-700 border-b-2 border-indigo-600 shadow-sm"
+                ? "bg-white text-primary-dark border-b-2 border-primary shadow-sm"
                 : "text-gray-600 hover:text-gray-900 hover:bg-white/50"
             }`}
           >
@@ -425,7 +429,7 @@ export default function CaseDetailsPage({
                       <p className='text-gray-900 mt-1 break-all'>
                         <a
                           href={`mailto:${caseData.client.email}`}
-                          className='hover:text-indigo-600 transition-colors'
+                          className='hover:text-primary transition-colors'
                         >
                           {caseData.client.email}
                         </a>
@@ -440,7 +444,7 @@ export default function CaseDetailsPage({
                       <p className='text-gray-900 mt-1 ltr font-medium'>
                         <a
                           href={`tel:${caseData.client.phone}`}
-                          className='hover:text-indigo-600 transition-colors'
+                          className='hover:text-primary transition-colors'
                         >
                           {caseData.client.phone}
                         </a>
@@ -476,7 +480,7 @@ export default function CaseDetailsPage({
                 </h3>
                 <button
                   onClick={() => setActiveTab("team")}
-                  className='text-indigo-600 text-sm hover:underline'
+                  className='text-primary text-sm hover:underline'
                 >
                   إدارة
                 </button>
@@ -492,7 +496,7 @@ export default function CaseDetailsPage({
                       {caseData.lawyers.map((l) => (
                         <span
                           key={l.id}
-                          className='bg-indigo-50 text-indigo-700 text-xs px-2 py-1 rounded-md border border-indigo-100'
+                          className='bg-indigo-50 text-primary-dark text-xs px-2 py-1 rounded-md border border-indigo-100'
                         >
                           {l.name} {l.surname}
                         </span>
@@ -571,7 +575,7 @@ export default function CaseDetailsPage({
                 <button
                   disabled={!selectedLawyerId || assignLawyer.isPending}
                   onClick={handleAssignLawyer}
-                  className='bg-indigo-600 text-white px-4 py-2 text-sm rounded-md hover:bg-indigo-700 transition-colors disabled:opacity-50 font-medium h-9'
+                  className='bg-primary text-white px-4 py-2 text-sm rounded-md hover:bg-primary-dark transition-colors disabled:opacity-50 font-medium h-9'
                 >
                   {assignLawyer.isPending ? "جاري الإضافة..." : "تعيين"}
                 </button>
@@ -586,13 +590,13 @@ export default function CaseDetailsPage({
                       className='flex items-center justify-between p-4 hover:bg-gray-50 transition-colors'
                     >
                       <div className='flex items-center gap-3'>
-                        <div className='h-10 w-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold'>
+                        <div className='h-10 w-10 rounded-full bg-indigo-100 text-primary flex items-center justify-center font-bold'>
                           {lawyer.name?.[0] || "L"}
                         </div>
                         <div>
                           <Link
                             href={`/admin/dashboard/lawyers/${lawyer.id}`}
-                            className='font-medium text-gray-900 hover:text-indigo-600'
+                            className='font-medium text-gray-900 hover:text-primary'
                           >
                             {lawyer.name} {lawyer.surname}
                           </Link>
@@ -781,7 +785,7 @@ export default function CaseDetailsPage({
                       />
                       {fileToUpload ? (
                         <div className='space-y-4'>
-                          <div className='flex items-center justify-center gap-2 text-indigo-600 font-medium'>
+                          <div className='flex items-center justify-center gap-2 text-primary font-medium'>
                             <svg
                               className='w-5 h-5'
                               fill='none'
@@ -843,7 +847,7 @@ export default function CaseDetailsPage({
                     disabled={
                       !fileToUpload || !fileTitle || uploadFile.isPending
                     }
-                    className='flex-1 bg-indigo-600 text-white py-2 rounded-lg font-bold hover:bg-indigo-700 disabled:opacity-50 transition-all shadow-md shadow-indigo-100'
+                    className='flex-1 bg-primary text-white py-2 rounded-lg font-bold hover:bg-primary-dark disabled:opacity-50 transition-all shadow-md shadow-indigo-100'
                   >
                     {uploadFile.isPending ? "جاري الرفع..." : "رفع الآن"}
                   </button>
@@ -894,7 +898,9 @@ export default function CaseDetailsPage({
                 <div className='grow overflow-auto p-4 bg-gray-50 flex items-center justify-center'>
                   {previewFile.url &&
                   (previewFile.type?.startsWith("image/") ||
-                    previewFile.title?.toLowerCase().match(/\.(jpeg|jpg|gif|png|webp)$/i)) ? (
+                    previewFile.title
+                      ?.toLowerCase()
+                      .match(/\.(jpeg|jpg|gif|png|webp)$/i)) ? (
                     <img
                       src={previewFile.url}
                       alt={previewFile.title}
@@ -928,7 +934,7 @@ export default function CaseDetailsPage({
                         href={previewFile.url}
                         target='_blank'
                         rel='noreferrer'
-                        className='inline-block bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-indigo-700 transition-all shadow-md shadow-indigo-100'
+                        className='inline-block bg-primary text-white px-6 py-2 rounded-lg font-bold hover:bg-primary-dark transition-all shadow-md shadow-indigo-100'
                       >
                         تحميل الملف
                       </a>
@@ -948,7 +954,7 @@ export default function CaseDetailsPage({
                 >
                   <div className='shrink-0'>
                     <div className='w-12 h-12 bg-indigo-50 rounded-lg flex items-center justify-center group-hover:bg-indigo-100 transition-colors'>
-                      <span className='text-indigo-600 font-bold text-xs uppercase'>
+                      <span className='text-primary font-bold text-xs uppercase'>
                         {file.title?.split(".").pop() ||
                           file.url?.split(".").pop() ||
                           "FILE"}
@@ -958,7 +964,7 @@ export default function CaseDetailsPage({
                   <div className='grow min-w-0'>
                     <button
                       onClick={() => handlePreviewFile(file)}
-                      className='font-medium text-gray-900 truncate hover:text-indigo-600 transition-colors text-right block w-full'
+                      className='font-medium text-gray-900 truncate hover:text-primary transition-colors text-right block w-full'
                       title={file.title}
                     >
                       {file.title}
@@ -971,7 +977,7 @@ export default function CaseDetailsPage({
                   <div className='flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-all'>
                     <button
                       onClick={() => handlePreviewFile(file)}
-                      className='p-2 text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-md transition-all'
+                      className='p-2 text-gray-500 hover:text-primary hover:bg-indigo-50 rounded-md transition-all'
                       title='معاينة'
                     >
                       <svg
@@ -998,7 +1004,7 @@ export default function CaseDetailsPage({
                       href={file.url}
                       target='_blank'
                       rel='noreferrer'
-                      className='p-2 text-indigo-600 hover:bg-indigo-50 rounded-md transition-all'
+                      className='p-2 text-primary hover:bg-indigo-50 rounded-md transition-all'
                       title='تحميل'
                     >
                       <svg

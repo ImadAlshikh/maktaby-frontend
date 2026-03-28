@@ -56,103 +56,118 @@ export default function CreateLawyerPage() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className='space-y-10'>
+      <form onSubmit={handleSubmit} className='flex flex-col gap-6'>
         {/* 🔹 Section */}
-        <div className='border border-gray-200 rounded-xl p-6 space-y-6'>
+        <div className='border border-gray-200 rounded-xl p-6 flex flex-col gap-4'>
           <h2 className='text-lg font-semibold text-gray-800'>
             المعلومات الأساسية
           </h2>
 
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-            <input
-              required
-              placeholder='الاسم الأول'
-              className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
-              value={formData.name}
-              onChange={(e) =>
-                setFormData({ ...formData, name: e.target.value })
-              }
-            />
+            <div className='flex flex-col gap-1.5'>
+              <label className='block text-sm font-medium text-gray-700'>الاسم الأول</label>
+              <input
+                required
+                placeholder='الاسم الأول'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+                value={formData.name}
+                onChange={(e) =>
+                  setFormData({ ...formData, name: e.target.value })
+                }
+              />
+            </div>
 
-            <input
-              required
-              placeholder='اسم العائلة'
-              className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
-              value={formData.surname}
-              onChange={(e) =>
-                setFormData({ ...formData, surname: e.target.value })
-              }
-            />
-          </div>
+            <div className='flex flex-col gap-1.5'>
+              <label className='block text-sm font-medium text-gray-700'>اسم العائلة</label>
+              <input
+                required
+                placeholder='اسم العائلة'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+                value={formData.surname}
+                onChange={(e) =>
+                  setFormData({ ...formData, surname: e.target.value })
+                }
+              />
+            </div>
 
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-            <input
-              required
-              type='email'
-              placeholder='البريد الإلكتروني'
-              className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
-              value={formData.email}
-              onChange={(e) =>
-                setFormData({ ...formData, email: e.target.value })
-              }
-            />
+            <div className='flex flex-col gap-1.5'>
+              <label className='block text-sm font-medium text-gray-700'>البريد الإلكتروني</label>
+              <input
+                required
+                type='email'
+                placeholder='البريد الإلكتروني'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+                value={formData.email}
+                onChange={(e) =>
+                  setFormData({ ...formData, email: e.target.value })
+                }
+              />
+            </div>
 
-            <input
-              required
-              placeholder='رقم الهوية'
-              className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
-              value={formData.identityNo}
-              onChange={(e) =>
-                setFormData({ ...formData, identityNo: e.target.value })
-              }
-            />
-          </div>
+            <div className='flex flex-col gap-1.5'>
+              <label className='block text-sm font-medium text-gray-700'>رقم الهوية</label>
+              <input
+                required
+                placeholder='رقم الهوية'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+                value={formData.identityNo}
+                onChange={(e) =>
+                  setFormData({ ...formData, identityNo: e.target.value })
+                }
+              />
+            </div>
 
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-            <input
-              required
-              placeholder='رقم الهاتف'
-              className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
-              value={formData.phone}
-              onChange={(e) =>
-                setFormData({ ...formData, phone: e.target.value })
-              }
-            />
+            <div className='flex flex-col gap-1.5'>
+              <label className='block text-sm font-medium text-gray-700'>رقم الهاتف</label>
+              <input
+                required
+                placeholder='رقم الهاتف'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+                value={formData.phone}
+                onChange={(e) =>
+                  setFormData({ ...formData, phone: e.target.value })
+                }
+              />
+            </div>
 
-            <input
-              required
-              type='password'
-              placeholder='كلمة المرور'
-              className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
-              value={formData.password}
-              onChange={(e) =>
-                setFormData({ ...formData, password: e.target.value })
-              }
-            />
-          </div>
+            <div className='flex flex-col gap-1.5'>
+              <label className='block text-sm font-medium text-gray-700'>كلمة المرور</label>
+              <input
+                required
+                type='password'
+                placeholder='كلمة المرور'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+                value={formData.password}
+                onChange={(e) =>
+                  setFormData({ ...formData, password: e.target.value })
+                }
+              />
+            </div>
 
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-            <select
-              required
-              className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
-              value={formData.roleId}
-              onChange={(e) =>
-                setFormData({ ...formData, roleId: e.target.value })
-              }
-            >
-              <option value=''>اختر الصلاحية (الدور)</option>
-              {roles?.map((role) => (
-                <option key={role.id} value={role.id}>
-                  {role.name === "ADMIN"
-                    ? "مدير"
-                    : role.name === "LAWYER"
-                      ? "محامي"
-                      : role.name === "ASSISTANT"
-                        ? "مساعد"
-                        : role.name}
-                </option>
-              ))}
-            </select>
+            <div className='flex flex-col gap-1.5'>
+              <label className='block text-sm font-medium text-gray-700'>الرتبة / الصلاحية</label>
+              <select
+                required
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+                value={formData.roleId}
+                onChange={(e) =>
+                  setFormData({ ...formData, roleId: e.target.value })
+                }
+              >
+                <option value=''>اختر الصلاحية (الدور)</option>
+                {roles?.map((role) => (
+                  <option key={role.id} value={role.id}>
+                    {role.name === "ADMIN"
+                      ? "مدير"
+                      : role.name === "LAWYER"
+                        ? "محامي"
+                        : role.name === "ASSISTANT"
+                          ? "مساعد"
+                          : role.name}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
 
@@ -203,7 +218,7 @@ export default function CreateLawyerPage() {
           <button
             type='submit'
             disabled={createMutation.isPending}
-            className='px-6 py-2.5 bg-indigo-600 text-white rounded-md hover:bg-indigo-700'
+            className='px-6 py-2.5 bg-primary text-white rounded-md hover:bg-primary-dark'
           >
             {createMutation.isPending ? "جاري الحفظ..." : "حفظ بيانات المحامي"}
           </button>

@@ -64,7 +64,7 @@ export function EditCaseModal({
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title='تعديل بيانات القضية'>
-      <form onSubmit={handleSubmit} className='space-y-4'>
+      <form onSubmit={handleSubmit} className='flex flex-col gap-6'>
         {error && (
           <div className='bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm'>
             {error}
@@ -72,8 +72,8 @@ export function EditCaseModal({
         )}
 
         <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-          <div>
-            <label className='block text-sm font-medium text-gray-700 mb-1'>
+          <div className='flex flex-col gap-1.5'>
+            <label className='block text-sm font-medium text-gray-700'>
               عنوان القضية
             </label>
             <input
@@ -84,8 +84,8 @@ export function EditCaseModal({
               className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
             />
           </div>
-          <div>
-            <label className='block text-sm font-medium text-gray-700 mb-1'>
+          <div className='flex flex-col gap-1.5'>
+            <label className='block text-sm font-medium text-gray-700'>
               رقم القضية
             </label>
             <input
@@ -95,11 +95,9 @@ export function EditCaseModal({
               className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
             />
           </div>
-        </div>
 
-        <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-          <div>
-            <label className='block text-sm font-medium text-gray-700 mb-1'>
+          <div className='flex flex-col gap-1.5'>
+            <label className='block text-sm font-medium text-gray-700'>
               التصنيف
             </label>
             <select
@@ -116,8 +114,8 @@ export function EditCaseModal({
               ))}
             </select>
           </div>
-          <div>
-            <label className='block text-sm font-medium text-gray-700 mb-1'>
+          <div className='flex flex-col gap-1.5'>
+            <label className='block text-sm font-medium text-gray-700'>
               الحالة
             </label>
             <select
@@ -134,11 +132,9 @@ export function EditCaseModal({
               <option value='JUDGMENT'>حكم</option>
             </select>
           </div>
-        </div>
 
-        <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-          <div>
-            <label className='block text-sm font-medium text-gray-700 mb-1'>
+          <div className='flex flex-col gap-1.5'>
+            <label className='block text-sm font-medium text-gray-700'>
               الخصم
             </label>
             <input
@@ -148,8 +144,8 @@ export function EditCaseModal({
               className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
             />
           </div>
-          <div>
-            <label className='block text-sm font-medium text-gray-700 mb-1'>
+          <div className='flex flex-col gap-1.5'>
+            <label className='block text-sm font-medium text-gray-700'>
               المحكمة
             </label>
             <select
@@ -167,8 +163,8 @@ export function EditCaseModal({
           </div>
         </div>
 
-        <div>
-          <label className='block text-sm font-medium text-gray-700 mb-1'>
+        <div className='flex flex-col gap-1.5'>
+          <label className='block text-sm font-medium text-gray-700'>
             وصف القضية
           </label>
           <textarea
@@ -190,7 +186,7 @@ export function EditCaseModal({
           <button
             type='submit'
             disabled={updateCase.isPending}
-            className='px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-md hover:bg-indigo-700 disabled:opacity-50'
+            className='px-4 py-2 text-sm font-medium text-white bg-primary rounded-md hover:bg-primary-dark disabled:opacity-50'
           >
             {updateCase.isPending ? "جاري الحفظ..." : "حفظ التغييرات"}
           </button>

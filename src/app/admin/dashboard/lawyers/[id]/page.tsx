@@ -34,7 +34,7 @@ export default function LawyerDetailPage({
         <div className='flex justify-between items-start'>
           <Link
             href='/admin/dashboard/lawyers'
-            className='text-indigo-600 hover:text-indigo-800 font-medium mb-4 inline-flex items-center gap-2 transition-colors'
+            className='text-primary hover:text-indigo-800 font-medium mb-4 inline-flex items-center gap-2 transition-colors'
           >
             <svg
               className='w-4 h-4 rotate-180'
@@ -72,7 +72,7 @@ export default function LawyerDetailPage({
           </button>
         </div>
         <div className='flex items-center gap-5 mt-2'>
-          {/* <div className="h-16 w-16 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl font-bold shadow-sm">
+          {/* <div className="h-16 w-16 rounded-full bg-indigo-100 text-primary flex items-center justify-center text-2xl font-bold shadow-sm">
             {user?.name?.[0]?.toUpperCase() || "L"}
           </div> */}
           <div>
@@ -110,7 +110,7 @@ export default function LawyerDetailPage({
               </span>
               <a
                 href={`mailto:${user?.email}`}
-                className='text-gray-900 hover:text-indigo-600 transition-colors mt-1 block ltr'
+                className='text-gray-900 hover:text-primary transition-colors mt-1 block ltr'
               >
                 {user?.email}
               </a>
@@ -121,7 +121,7 @@ export default function LawyerDetailPage({
               </span>
               <a
                 href={`tel:${user?.phone}`}
-                className='text-gray-900 hover:text-indigo-600 transition-colors mt-1 block ltr font-medium'
+                className='text-gray-900 hover:text-primary transition-colors mt-1 block ltr font-medium'
               >
                 {user?.phone || "—"}
               </a>
@@ -155,7 +155,7 @@ export default function LawyerDetailPage({
                 />
               </svg>
               القضايا المكلف بها
-              <span className='bg-indigo-100 text-indigo-700 text-xs px-2 py-0.5 rounded-full'>
+              <span className='bg-indigo-100 text-primary-dark text-xs px-2 py-0.5 rounded-full'>
                 {lawyer.cases?.length || 0}
               </span>
             </h2>
@@ -171,7 +171,7 @@ export default function LawyerDetailPage({
                   <div>
                     <Link
                       href={`/admin/dashboard/cases/${c.id}`}
-                      className='font-medium text-gray-900 hover:text-indigo-600 transition-colors'
+                      className='font-medium text-gray-900 hover:text-primary transition-colors'
                     >
                       {c.title}
                     </Link>

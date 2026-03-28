@@ -88,7 +88,7 @@ export default function Signin() {
             سجّل الدخول للمتابعة إلى حسابك
           </p>
 
-          <form onSubmit={handleSubmit} className='flex flex-col gap-5'>
+          <form onSubmit={handleSubmit} className='flex flex-col gap-4'>
             {/* Error Alert */}
             {error && (
               <div
