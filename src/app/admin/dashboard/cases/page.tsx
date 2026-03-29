@@ -16,7 +16,6 @@ export default function CasesPage() {
   const [rowSelection, setRowSelection] = useState({});
   const router = useRouter();
   const { data: cases, isLoading } = useCasesQuery();
-  console.log(cases);
 
   const columns = useMemo<ColumnDef<Case>[]>(
     () => [

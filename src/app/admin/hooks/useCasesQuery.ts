@@ -7,7 +7,6 @@ export const useCasesQuery = () =>
     queryKey: ["cases"],
     queryFn: async () => {
       const res = await axiosInstance.get("/cases");
-      console.log("cases:", res);
       return res.data;
     },
   });

@@ -42,7 +42,6 @@ export default function RoleDetailPage({
     );
   }
 
-  console.log(assignedPermissionIds);
   const togglePermission = async (permissionId: string) => {
     if (assignedPermissionIds?.includes(permissionId)) {
       setAssignedPermissionIds((prev) =>
