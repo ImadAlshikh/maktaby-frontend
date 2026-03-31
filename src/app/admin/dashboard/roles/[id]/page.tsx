@@ -59,7 +59,7 @@ export default function RoleDetailPage({
       <div className='mb-8'>
         <Link
           href='/admin/dashboard/roles'
-          className='text-primary hover:text-indigo-800 font-medium mb-4 inline-flex items-center gap-2 transition-colors'
+          className='text-primary hover:text-secondary font-medium mb-4 inline-flex items-center gap-2 transition-colors'
         >
           <svg
             className='w-4 h-4 rotate-180'
@@ -76,14 +76,14 @@ export default function RoleDetailPage({
           </svg>
           العودة إلى الأدوار
         </Link>
-        <div className='flex items-center justify-between mt-2'>
+        <div className='flex items-center justify-between mt-2 rounded-md'>
           <div>
             <h1 className='text-3xl font-bold text-gray-900'>{role.name}</h1>
             <p className='text-gray-500 mt-1'>
               إدارة الصلاحيات المخصصة لهذا الدور
             </p>
           </div>
-          <div className='bg-secondary text-primary-dark px-4 py-2 rounded-full text-sm font-bold'>
+          <div className='bg-secondary-fixed text-primary-dark px-4 py-2 rounded-full text-sm font-bold'>
             {assignedPermissionIds?.length} صلاحية مفعلة
           </div>
         </div>

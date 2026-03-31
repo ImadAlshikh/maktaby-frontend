@@ -20,25 +20,13 @@ export default function CasesPage() {
   const columns = useMemo<ColumnDef<Case>[]>(
     () => [
       {
-        accessorKey: "caseNumber",
-        header: "رقم القضية",
-
-        cell: ({ row }) => (
-          <div className='truncate max-w-[150px]'>
-            <span className='text-gray-500 font-medium'>
-              {row.original.caseNumber || "—"}
-            </span>
-          </div>
-        ),
-      },
-      {
         accessorKey: "title",
         header: "العنوان",
         cell: ({ row }) => (
           <div className='min-w-[150px] max-w-[300px]'>
             <Link
               href={`/admin/dashboard/cases/${row.original.id}`}
-              className='hover:text-primary font-medium transition-colors wrap-break-word line-clamp-2'
+              className='hover:text-secondary font-medium transition-colors wrap-break-word line-clamp-2'
             >
               {row.original.title}
             </Link>
@@ -49,7 +37,7 @@ export default function CasesPage() {
         accessorKey: "client",
         header: "العميل",
         cell: ({ row }) => (
-          <div className='truncate max-w-[200px] hover:text-primary-dark'>
+          <div className='truncate max-w-[200px] hover:text-secondary-dark'>
             <Link href={`/admin/dashboard/clients/${row.original.client?.id}`}>
               {row.original.client
                 ? `${row.original.client.name} ${row.original.client.surname || ""}`
@@ -95,7 +83,7 @@ export default function CasesPage() {
               <Link
                 href={`/admin/dashboard/lawyers/${lawyer.id}`}
                 key={lawyer.id}
-                className='text-xs bg-gray-100 text-gray-700 hover:text-primary-dark px-2 py-1 rounded-md max-w-full truncate'
+                className='text-xs bg-gray-100 text-gray-700 hover:text-secondary-dark px-2 py-1 rounded-md max-w-full truncate'
               >
                 {lawyer.name} {lawyer.surname}
               </Link>
@@ -103,6 +91,18 @@ export default function CasesPage() {
             {(!row.original.lawyers || row.original.lawyers.length === 0) && (
               <span className='text-gray-400 text-sm'>—</span>
             )}
+          </div>
+        ),
+      },
+      {
+        accessorKey: "caseNumber",
+        header: "رقم القضية",
+
+        cell: ({ row }) => (
+          <div className='truncate max-w-[150px]'>
+            <span className='text-gray-500 font-medium'>
+              {row.original.caseNumber || "—"}
+            </span>
           </div>
         ),
       },
@@ -122,7 +122,7 @@ export default function CasesPage() {
 
         <button
           onClick={() => router.push("/admin/dashboard/cases/new")}
-          className='bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm transition-all focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 flex items-center gap-2'
+          className='btn-primary'
         >
           <svg
             className='w-5 h-5'

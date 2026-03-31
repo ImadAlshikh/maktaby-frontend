@@ -54,17 +54,6 @@ export default function Header() {
         {/* Avatar + Name */}
         <div className='flex items-center gap-3'>
           <div
-            className='flex items-center justify-center w-8 h-8 text-sm font-semibold'
-            style={{
-              background:
-                "linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%)",
-              color: "var(--on-primary)",
-              borderRadius: "50%",
-            }}
-          >
-            {user?.name?.[0]?.toUpperCase() || "م"}
-          </div>
-          <div
             style={{
               fontSize: "0.875rem",
               fontWeight: 500,

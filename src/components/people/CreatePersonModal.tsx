@@ -106,7 +106,7 @@ export function CreatePersonModal({
               type='text'
               value={form.name}
               onChange={handleChange}
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
               placeholder='أحمد'
             />
           </div>
@@ -120,7 +120,7 @@ export function CreatePersonModal({
               type='text'
               value={form.surname}
               onChange={handleChange}
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
               placeholder='الأحمد'
             />
           </div>
@@ -135,7 +135,7 @@ export function CreatePersonModal({
               type='email'
               value={form.email}
               onChange={handleChange}
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
               placeholder='example@email.com'
             />
           </div>
@@ -149,7 +149,7 @@ export function CreatePersonModal({
               type='tel'
               value={form.phone}
               onChange={handleChange}
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm ltr'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm ltr'
               placeholder='+966501234567'
             />
           </div>
@@ -164,7 +164,7 @@ export function CreatePersonModal({
               type='text'
               value={form.identityNo}
               onChange={handleChange}
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm ltr'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm ltr'
               placeholder='1234567890'
             />
           </div>
@@ -177,7 +177,7 @@ export function CreatePersonModal({
               type='password'
               value={form.password}
               onChange={handleChange}
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
               placeholder='اختياري — ستُرسل تلقائياً'
             />
           </div>

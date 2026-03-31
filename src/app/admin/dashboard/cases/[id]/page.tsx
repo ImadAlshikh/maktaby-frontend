@@ -211,7 +211,7 @@ export default function CaseDetailsPage({
       <div className='mb-8'>
         <Link
           href='/admin/dashboard/cases'
-          className='text-primary hover:text-indigo-800 font-medium mb-4 inline-flex items-center gap-2 transition-colors'
+          className='text-primary hover:text-secondary font-medium mb-4 inline-flex items-center gap-2 transition-colors'
         >
           <span>&rarr;</span>
           <span>العودة إلى القضايا</span>
@@ -317,7 +317,7 @@ export default function CaseDetailsPage({
             <div className='bg-white rounded-xl shadow-sm border border-gray-100 p-6'>
               <h2 className='text-lg font-bold text-gray-900 mb-4 pb-2 border-b border-gray-50 flex items-center gap-2'>
                 <svg
-                  className='w-5 h-5 text-indigo-500'
+                  className='w-5 h-5 text-primary'
                   fill='none'
                   viewBox='0 0 24 24'
                   stroke='currentColor'
@@ -365,7 +365,7 @@ export default function CaseDetailsPage({
             <div className='bg-white rounded-xl shadow-sm border border-gray-100 p-6'>
               <h2 className='text-lg font-bold text-gray-900 mb-4 pb-2 border-b border-gray-50 flex items-center gap-2'>
                 <svg
-                  className='w-5 h-5 text-indigo-500'
+                  className='w-5 h-5 text-primary'
                   fill='none'
                   viewBox='0 0 24 24'
                   stroke='currentColor'
@@ -397,7 +397,7 @@ export default function CaseDetailsPage({
             <div className='bg-white rounded-xl shadow-sm border border-gray-100 p-6'>
               <h3 className='text-lg font-bold text-gray-900 mb-4 pb-2 border-b border-gray-50 flex items-center gap-2'>
                 <svg
-                  className='w-5 h-5 text-indigo-500'
+                  className='w-5 h-5 text-primary'
                   fill='none'
                   viewBox='0 0 24 24'
                   stroke='currentColor'
@@ -429,7 +429,7 @@ export default function CaseDetailsPage({
                       <p className='text-gray-900 mt-1 break-all'>
                         <a
                           href={`mailto:${caseData.client.email}`}
-                          className='hover:text-primary transition-colors'
+                          className='hover:text-secondary transition-colors'
                         >
                           {caseData.client.email}
                         </a>
@@ -444,7 +444,7 @@ export default function CaseDetailsPage({
                       <p className='text-gray-900 mt-1 ltr font-medium'>
                         <a
                           href={`tel:${caseData.client.phone}`}
-                          className='hover:text-primary transition-colors'
+                          className='hover:text-secondary transition-colors'
                         >
                           {caseData.client.phone}
                         </a>
@@ -464,7 +464,7 @@ export default function CaseDetailsPage({
               <div className='flex justify-between items-center mb-4 pb-2 border-b border-gray-50'>
                 <h3 className='text-lg font-bold text-gray-900 flex items-center gap-2'>
                   <svg
-                    className='w-5 h-5 text-indigo-500'
+                    className='w-5 h-5 text-primary'
                     fill='none'
                     viewBox='0 0 24 24'
                     stroke='currentColor'
@@ -555,7 +555,7 @@ export default function CaseDetailsPage({
                     إضافة محامٍ
                   </label>
                   <select
-                    className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+                    className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
                     value={selectedLawyerId}
                     onChange={(e) => setSelectedLawyerId(e.target.value)}
                   >
@@ -596,7 +596,7 @@ export default function CaseDetailsPage({
                         <div>
                           <Link
                             href={`/admin/dashboard/lawyers/${lawyer.id}`}
-                            className='font-medium text-gray-900 hover:text-primary'
+                            className='font-medium text-gray-900 hover:text-secondary'
                           >
                             {lawyer.name} {lawyer.surname}
                           </Link>
@@ -644,7 +644,7 @@ export default function CaseDetailsPage({
                     إضافة مساعد
                   </label>
                   <select
-                    className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+                    className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
                     value={selectedAssistantId}
                     onChange={(e) => setSelectedAssistantId(e.target.value)}
                   >
@@ -666,7 +666,7 @@ export default function CaseDetailsPage({
                     الصلوحية / الدور
                   </label>
                   <select
-                    className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+                    className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
                     value={selectedAssistantRole}
                     onChange={(e) =>
                       setSelectedAssistantRole(e.target.value as AssignmentRole)
@@ -740,7 +740,7 @@ export default function CaseDetailsPage({
             <h2 className='text-lg font-bold text-gray-900'>مرفقات القضية</h2>
             <button
               onClick={() => setIsUploadModalOpen(true)}
-              className='bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-50 shadow-sm transition-all focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2'
+              className='bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-50 shadow-sm transition-all focus:ring-2 focus:ring-primary focus:ring-offset-2'
             >
               رفع ملف
             </button>
@@ -763,7 +763,7 @@ export default function CaseDetailsPage({
                       value={fileTitle}
                       onChange={(e) => setFileTitle(e.target.value)}
                       placeholder='مثلاً: لائحة دعوى، هوية الموكل...'
-                      className='w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-indigo-500 outline-none transition-all'
+                      className='w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-primary outline-none transition-all'
                     />
                   </div>
                   <div>
@@ -820,7 +820,7 @@ export default function CaseDetailsPage({
                         <div className='space-y-2'>
                           <div className='mx-auto w-10 h-10 bg-gray-50 rounded-full flex items-center justify-center group-hover:bg-indigo-100 transition-colors'>
                             <svg
-                              className='w-6 h-6 text-gray-400 group-hover:text-indigo-500 transition-colors'
+                              className='w-6 h-6 text-gray-400 group-hover:text-secondary transition-colors'
                               fill='none'
                               viewBox='0 0 24 24'
                               stroke='currentColor'
@@ -964,7 +964,7 @@ export default function CaseDetailsPage({
                   <div className='grow min-w-0'>
                     <button
                       onClick={() => handlePreviewFile(file)}
-                      className='font-medium text-gray-900 truncate hover:text-primary transition-colors text-right block w-full'
+                      className='font-medium text-gray-900 truncate hover:text-secondary transition-colors text-right block w-full'
                       title={file.title}
                     >
                       {file.title}
@@ -977,7 +977,7 @@ export default function CaseDetailsPage({
                   <div className='flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-all'>
                     <button
                       onClick={() => handlePreviewFile(file)}
-                      className='p-2 text-gray-500 hover:text-primary hover:bg-indigo-50 rounded-md transition-all'
+                      className='p-2 text-gray-500 hover:text-secondary hover:bg-indigo-50 rounded-md transition-all'
                       title='معاينة'
                     >
                       <svg

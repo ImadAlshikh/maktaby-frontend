@@ -66,11 +66,13 @@ export default function CreateAssistantPage() {
 
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
             <div className='flex flex-col gap-1.5'>
-              <label className='block text-sm font-medium text-gray-700'>الاسم الأول</label>
+              <label className='block text-sm font-medium text-gray-700'>
+                الاسم الأول
+              </label>
               <input
                 required
                 placeholder='الاسم الأول'
-                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-primary outline-none'
                 value={formData.name}
                 onChange={(e) =>
                   setFormData({ ...formData, name: e.target.value })
@@ -79,11 +81,13 @@ export default function CreateAssistantPage() {
             </div>
 
             <div className='flex flex-col gap-1.5'>
-              <label className='block text-sm font-medium text-gray-700'>اسم العائلة</label>
+              <label className='block text-sm font-medium text-gray-700'>
+                اسم العائلة
+              </label>
               <input
                 required
                 placeholder='اسم العائلة'
-                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-primary outline-none'
                 value={formData.surname}
                 onChange={(e) =>
                   setFormData({ ...formData, surname: e.target.value })
@@ -92,12 +96,14 @@ export default function CreateAssistantPage() {
             </div>
 
             <div className='flex flex-col gap-1.5'>
-              <label className='block text-sm font-medium text-gray-700'>البريد الإلكتروني</label>
+              <label className='block text-sm font-medium text-gray-700'>
+                البريد الإلكتروني
+              </label>
               <input
                 required
                 type='email'
                 placeholder='البريد الإلكتروني'
-                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-primary outline-none'
                 value={formData.email}
                 onChange={(e) =>
                   setFormData({ ...formData, email: e.target.value })
@@ -106,11 +112,13 @@ export default function CreateAssistantPage() {
             </div>
 
             <div className='flex flex-col gap-1.5'>
-              <label className='block text-sm font-medium text-gray-700'>رقم الهوية</label>
+              <label className='block text-sm font-medium text-gray-700'>
+                رقم الهوية
+              </label>
               <input
                 required
                 placeholder='رقم الهوية'
-                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-primary outline-none'
                 value={formData.identityNo}
                 onChange={(e) =>
                   setFormData({ ...formData, identityNo: e.target.value })
@@ -119,11 +127,13 @@ export default function CreateAssistantPage() {
             </div>
 
             <div className='flex flex-col gap-1.5'>
-              <label className='block text-sm font-medium text-gray-700'>رقم الهاتف</label>
+              <label className='block text-sm font-medium text-gray-700'>
+                رقم الهاتف
+              </label>
               <input
                 required
                 placeholder='رقم الهاتف'
-                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-primary outline-none'
                 value={formData.phone}
                 onChange={(e) =>
                   setFormData({ ...formData, phone: e.target.value })
@@ -132,12 +142,14 @@ export default function CreateAssistantPage() {
             </div>
 
             <div className='flex flex-col gap-1.5'>
-              <label className='block text-sm font-medium text-gray-700'>كلمة المرور</label>
+              <label className='block text-sm font-medium text-gray-700'>
+                كلمة المرور
+              </label>
               <input
                 required
                 type='password'
                 placeholder='كلمة المرور'
-                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-primary outline-none'
                 value={formData.password}
                 onChange={(e) =>
                   setFormData({ ...formData, password: e.target.value })
@@ -146,10 +158,12 @@ export default function CreateAssistantPage() {
             </div>
 
             <div className='flex flex-col gap-1.5'>
-              <label className='block text-sm font-medium text-gray-700'>الرتبة / الصلاحية</label>
+              <label className='block text-sm font-medium text-gray-700'>
+                الرتبة / الصلاحية
+              </label>
               <select
                 required
-                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-primary outline-none'
                 value={formData.roleId}
                 onChange={(e) =>
                   setFormData({ ...formData, roleId: e.target.value })
@@ -184,7 +198,7 @@ export default function CreateAssistantPage() {
             </label>
             <select
               multiple
-              className='w-full rounded-md border border-gray-300 px-3 py-2 h-32 focus:ring-2 focus:ring-indigo-500 outline-none'
+              className='w-full rounded-md border border-gray-300 px-3 py-2 h-32 focus:ring-2 focus:ring-primary outline-none'
               value={selectedCases}
               onChange={(e) => {
                 const values = Array.from(

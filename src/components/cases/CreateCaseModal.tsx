@@ -55,7 +55,7 @@ export function CreateCaseModal({ isOpen, onClose }: CreateCaseModalProps) {
             <input
               required
               type='text'
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
               value={formData.title}
               onChange={(e) =>
                 setFormData({ ...formData, title: e.target.value })
@@ -69,7 +69,7 @@ export function CreateCaseModal({ isOpen, onClose }: CreateCaseModalProps) {
             </label>
             <input
               type='text'
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
               value={formData.caseNumber}
               onChange={(e) =>
                 setFormData({ ...formData, caseNumber: e.target.value })
@@ -82,7 +82,7 @@ export function CreateCaseModal({ isOpen, onClose }: CreateCaseModalProps) {
               تصنيف القضية
             </label>
             <select
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
               value={formData.category}
               onChange={(e) =>
                 setFormData({
@@ -105,7 +105,7 @@ export function CreateCaseModal({ isOpen, onClose }: CreateCaseModalProps) {
             </label>
             <select
               required
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
               value={formData.clientId}
               onChange={(e) =>
                 setFormData({ ...formData, clientId: e.target.value })
@@ -125,7 +125,7 @@ export function CreateCaseModal({ isOpen, onClose }: CreateCaseModalProps) {
               المحكمة
             </label>
             <select
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
               value={formData.courtId}
               onChange={(e) =>
                 setFormData({ ...formData, courtId: e.target.value })
@@ -146,7 +146,7 @@ export function CreateCaseModal({ isOpen, onClose }: CreateCaseModalProps) {
             </label>
             <input
               type='text'
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
               value={formData.defendant}
               onChange={(e) =>
                 setFormData({ ...formData, defendant: e.target.value })
@@ -161,7 +161,7 @@ export function CreateCaseModal({ isOpen, onClose }: CreateCaseModalProps) {
           </label>
           <select
             multiple
-            className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+            className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
             value={formData.lawyerIds}
             onChange={(e) => {
               const options = Array.from(
@@ -188,7 +188,7 @@ export function CreateCaseModal({ isOpen, onClose }: CreateCaseModalProps) {
           </label>
           <textarea
             rows={3}
-            className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+            className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
             value={formData.description}
             onChange={(e) =>
               setFormData({ ...formData, description: e.target.value })

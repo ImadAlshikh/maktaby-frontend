@@ -56,12 +56,14 @@ export default function CreateCasePage() {
           </h2>
 
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-            <div className='flex flex-col gap-1.5'>
-              <label className='block text-sm font-medium text-gray-700'>عنوان القضية</label>
+            <div className='flex flex-col '>
+              <label className='block text-sm font-medium text-gray-700'>
+                عنوان القضية
+              </label>
               <input
                 required
                 placeholder='عنوان القضية'
-                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-primary outline-none'
                 value={formData.title}
                 onChange={(e) =>
                   setFormData({ ...formData, title: e.target.value })
@@ -69,11 +71,13 @@ export default function CreateCasePage() {
               />
             </div>
 
-            <div className='flex flex-col gap-1.5'>
-              <label className='block text-sm font-medium text-gray-700'>رقم القضية</label>
+            <div className='flex flex-col '>
+              <label className='block text-sm font-medium text-gray-700'>
+                رقم القضية
+              </label>
               <input
                 placeholder='رقم القضية'
-                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-primary outline-none'
                 value={formData.caseNumber}
                 onChange={(e) =>
                   setFormData({ ...formData, caseNumber: e.target.value })
@@ -81,8 +85,10 @@ export default function CreateCasePage() {
               />
             </div>
 
-            <div className='flex flex-col gap-1.5'>
-              <label className='block text-sm font-medium text-gray-700'>تصنيف القضية</label>
+            <div className='flex flex-col '>
+              <label className='block text-sm font-medium text-gray-700'>
+                تصنيف القضية
+              </label>
               <select
                 className='w-full rounded-md border border-gray-300 px-3 py-2'
                 value={formData.category}
@@ -101,8 +107,10 @@ export default function CreateCasePage() {
               </select>
             </div>
 
-            <div className='flex flex-col gap-1.5'>
-              <label className='block text-sm font-medium text-gray-700'>الخصم</label>
+            <div className='flex flex-col '>
+              <label className='block text-sm font-medium text-gray-700'>
+                الخصم
+              </label>
               <input
                 placeholder='الخصم'
                 className='w-full rounded-md border border-gray-300 px-3 py-2'
@@ -122,8 +130,10 @@ export default function CreateCasePage() {
           </h2>
 
           <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-            <div className='flex flex-col gap-1.5'>
-              <label className='block text-sm font-medium text-gray-700'>موكل القضية</label>
+            <div className='flex flex-col '>
+              <label className='block text-sm font-medium text-gray-700'>
+                موكل القضية
+              </label>
               <select
                 required
                 className='w-full rounded-md border border-gray-300 px-3 py-2'
@@ -141,8 +151,10 @@ export default function CreateCasePage() {
               </select>
             </div>
 
-            <div className='flex flex-col gap-1.5'>
-              <label className='block text-sm font-medium text-gray-700'>المحكمة</label>
+            <div className='flex flex-col '>
+              <label className='block text-sm font-medium text-gray-700'>
+                المحكمة
+              </label>
               <select
                 className='w-full rounded-md border border-gray-300 px-3 py-2'
                 value={formData.courtId}
@@ -160,8 +172,10 @@ export default function CreateCasePage() {
             </div>
           </div>
 
-          <div className='flex flex-col gap-1.5 md:col-span-2'>
-            <label className='block text-sm font-medium text-gray-700'>المحامون المكلفون</label>
+          <div className='flex flex-col  md:col-span-2'>
+            <label className='block text-sm font-medium text-gray-700'>
+              المحامون المكلفون
+            </label>
             <select
               multiple
               className='w-full rounded-md border border-gray-300 px-3 py-2 h-36'
@@ -187,8 +201,10 @@ export default function CreateCasePage() {
         <div className='border border-gray-200 rounded-xl p-6 flex flex-col gap-4'>
           <h2 className='text-lg font-semibold text-gray-800'>تفاصيل إضافية</h2>
 
-          <div className='flex flex-col gap-1.5'>
-            <label className='block text-sm font-medium text-gray-700'>وصف القضية</label>
+          <div className='flex flex-col '>
+            <label className='block text-sm font-medium text-gray-700'>
+              وصف القضية
+            </label>
             <textarea
               rows={4}
               placeholder='وصف القضية...'

@@ -61,11 +61,7 @@ export default function Signup() {
   return (
     <div
       className='w-full min-h-screen flex items-center justify-center p-4'
-      style={{
-        background:
-          "linear-gradient(150deg, var(--primary-dark) 0%, var(--primary) 60%, #243d6e 100%)",
-        fontFamily: "var(--font-body)",
-      }}
+      style={{ background: "var(--surface)" }}
     >
       <div className='w-full max-w-2xl'>
         {/* Header */}
@@ -73,8 +69,8 @@ export default function Signup() {
           <div
             style={{
               fontFamily: "var(--font-display)",
-              fontSize: "3.5rem",
-              color: "var(--secondary)",
+              fontSize: "3rem",
+              color: "var(--primary)",
               lineHeight: 1,
               marginBottom: "0.75rem",
             }}
@@ -83,9 +79,8 @@ export default function Signup() {
           </div>
           <p
             style={{
-              color: "var(--on-primary-container)",
-              opacity: 0.65,
-              fontSize: "0.9375rem",
+              color: "var(--primary-variant)",
+              fontSize: "0.875rem",
               letterSpacing: "0.04em",
             }}
           >
@@ -94,10 +89,9 @@ export default function Signup() {
         </div>
 
         {/* Card */}
-        <div className='glass-panel' style={{ padding: "2.5rem" }}>
+        <div className='bg-white border border-gray-100 rounded-xl shadow-sm p-8'>
           <h2
             style={{
-              fontFamily: "var(--font-display)",
               fontSize: "1.5rem",
               color: "var(--primary)",
               fontWeight: 700,
@@ -109,7 +103,7 @@ export default function Signup() {
 
           <p
             style={{
-              color: "var(--on-surface-variant)",
+              color: "var(--primary-variant)",
               fontSize: "0.875rem",
               marginBottom: "2rem",
             }}
@@ -235,7 +229,7 @@ export default function Signup() {
             <button
               type='submit'
               disabled={createTenant.isPending}
-              className='btn-seal w-full mt-2'
+              className='btn-primary w-full mt-2'
             >
               {createTenant.isPending ? "جاري الإنشاء..." : "إنشاء المكتب"}
             </button>
@@ -244,7 +238,7 @@ export default function Signup() {
               className='text-center pt-1'
               style={{
                 fontSize: "0.875rem",
-                color: "var(--on-surface-variant)",
+                color: "var(--primary-variant)",
               }}
             >
               لديك حساب بالفعل؟{" "}

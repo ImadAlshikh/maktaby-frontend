@@ -6,10 +6,10 @@ interface BadgeProps {
 const VARIANT_STYLES: Record<string, { bg: string; color: string }> = {
   default: {
     bg: "var(--surface-container)",
-    color: "var(--on-surface-variant)",
+    color: "var(--primary-variant)",
   },
   success: {
-    bg: "rgba(197, 160, 89, 0.18)",  // subtle gold-bronze
+    bg: "rgba(197, 160, 89, 0.18)", // subtle gold-bronze
     color: "var(--on-secondary-container)",
   },
   warning: {
@@ -31,7 +31,7 @@ export function Badge({ children, variant = "default" }: BadgeProps) {
 
   return (
     <span
-      className="verdict-chip"
+      className='verdict-chip'
       style={{
         background: styles.bg,
         color: styles.color,

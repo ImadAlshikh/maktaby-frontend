@@ -81,7 +81,7 @@ export function EditCaseModal({
               type='text'
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
             />
           </div>
           <div className='flex flex-col gap-1.5'>
@@ -92,7 +92,7 @@ export function EditCaseModal({
               type='text'
               value={form.caseNumber}
               onChange={(e) => setForm({ ...form, caseNumber: e.target.value })}
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
             />
           </div>
 
@@ -105,7 +105,7 @@ export function EditCaseModal({
               onChange={(e) =>
                 setForm({ ...form, category: e.target.value as CaseCategory })
               }
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
             >
               {Object.values(CaseCategory).map((cat) => (
                 <option key={cat} value={cat}>
@@ -123,7 +123,7 @@ export function EditCaseModal({
               onChange={(e) =>
                 setForm({ ...form, status: e.target.value as CaseStatus })
               }
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
             >
               <option value='OPEN'>مفتوحة</option>
               <option value='CLOSED'>مغلقة</option>
@@ -141,7 +141,7 @@ export function EditCaseModal({
               type='text'
               value={form.defendant}
               onChange={(e) => setForm({ ...form, defendant: e.target.value })}
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
             />
           </div>
           <div className='flex flex-col gap-1.5'>
@@ -151,7 +151,7 @@ export function EditCaseModal({
             <select
               value={form.courtId}
               onChange={(e) => setForm({ ...form, courtId: e.target.value })}
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
             >
               <option value=''>اختر محكمة...</option>
               {courts?.map((court) => (
@@ -171,7 +171,7 @@ export function EditCaseModal({
             rows={4}
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })}
-            className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+            className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
           />
         </div>
 

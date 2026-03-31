@@ -29,7 +29,10 @@ export default function Table({
   const rows = table?.getRowModel?.()?.rows || [];
 
   return (
-    <div className='w-full overflow-x-auto' style={{ fontFamily: "var(--font-body)" }}>
+    <div
+      className='w-full overflow-x-auto'
+      style={{ fontFamily: "var(--font-body)" }}
+    >
       <table
         className='min-w-full table-fixed border-collapse'
         style={{ width: table.getTotalSize() }}
@@ -43,7 +46,7 @@ export default function Table({
                   style={{
                     width: header.getSize(),
                     background: "var(--surface-container-low)",
-                    color: "var(--on-surface-variant)",
+                    color: "var(--primary-variant)",
                     fontWeight: 500,
                     fontSize: "0.8125rem",
                     letterSpacing: "0.02em",
@@ -75,11 +78,13 @@ export default function Table({
                         borderRadius: "999px",
                         transition: "background 0.15s",
                       }}
-                      onMouseEnter={e =>
-                        ((e.currentTarget as HTMLElement).style.background = "var(--secondary)")
+                      onMouseEnter={(e) =>
+                        ((e.currentTarget as HTMLElement).style.background =
+                          "var(--secondary)")
                       }
-                      onMouseLeave={e =>
-                        ((e.currentTarget as HTMLElement).style.background = "transparent")
+                      onMouseLeave={(e) =>
+                        ((e.currentTarget as HTMLElement).style.background =
+                          "transparent")
                       }
                     />
                   )}
@@ -95,17 +100,21 @@ export default function Table({
               <tr
                 key={row.id}
                 style={{
-                  background: i % 2 === 0
-                    ? "var(--surface-container-lowest)"
-                    : "var(--surface)",
+                  background:
+                    i % 2 === 0
+                      ? "var(--surface-container-lowest)"
+                      : "var(--surface)",
                   transition: "background 0.15s",
                 }}
-                onMouseEnter={e =>
-                  ((e.currentTarget as HTMLElement).style.background = "var(--surface-container-low)")
-                }
-                onMouseLeave={e =>
+                onMouseEnter={(e) =>
                   ((e.currentTarget as HTMLElement).style.background =
-                    i % 2 === 0 ? "var(--surface-container-lowest)" : "var(--surface)")
+                    "var(--surface-container-low)")
+                }
+                onMouseLeave={(e) =>
+                  ((e.currentTarget as HTMLElement).style.background =
+                    i % 2 === 0
+                      ? "var(--surface-container-lowest)"
+                      : "var(--surface)")
                 }
               >
                 {row.getVisibleCells().map((cell) => (
@@ -133,7 +142,7 @@ export default function Table({
                 style={{
                   padding: "3rem",
                   textAlign: "center",
-                  color: "var(--on-surface-variant)",
+                  color: "var(--primary-variant)",
                   fontSize: "0.9375rem",
                   fontStyle: "italic",
                   background: "var(--surface-container-lowest)",

@@ -113,7 +113,7 @@ export function EditPersonModal({
               type='text'
               value={form.name}
               onChange={handleChange}
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
             />
           </div>
           <div className='flex flex-col gap-1.5'>
@@ -126,7 +126,7 @@ export function EditPersonModal({
               type='text'
               value={form.surname}
               onChange={handleChange}
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
             />
           </div>
 
@@ -140,7 +140,7 @@ export function EditPersonModal({
               type='email'
               value={form.email}
               onChange={handleChange}
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm'
             />
           </div>
           <div className='flex flex-col gap-1.5'>
@@ -153,7 +153,7 @@ export function EditPersonModal({
               type='tel'
               value={form.phone}
               onChange={handleChange}
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm ltr'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm ltr'
             />
           </div>
 
@@ -167,7 +167,7 @@ export function EditPersonModal({
               type='text'
               value={form.identityNo}
               onChange={handleChange}
-              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm ltr'
+              className='block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm ltr'
             />
           </div>
         </div>

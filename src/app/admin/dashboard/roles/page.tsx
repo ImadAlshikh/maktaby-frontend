@@ -27,7 +27,7 @@ export default function RolesPage() {
         cell: ({ row }) => (
           <Link
             href={`/admin/dashboard/roles/${row.original.id}`}
-            className='font-semibold text-primary hover:text-indigo-800 transition-colors'
+            className='font-semibold text-primary hover:text-secondary transition-colors'
           >
             {row.original.name}
           </Link>
@@ -85,10 +85,7 @@ export default function RolesPage() {
             إدارة أدوار المستخدمين وتخصيص الصلاحيات لكل دور
           </p>
         </div>
-        <button
-          onClick={() => setIsModalOpen(true)}
-          className='bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm transition-all flex items-center gap-2'
-        >
+        <button onClick={() => setIsModalOpen(true)} className='btn-primary'>
           <svg
             className='w-5 h-5'
             fill='none'
@@ -131,7 +128,7 @@ export default function RolesPage() {
                   value={newRoleName}
                   onChange={(e) => setNewRoleName(e.target.value)}
                   placeholder='مثلاً: مدير مكتب، سكرتير، متدرب...'
-                  className='w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-indigo-500 outline-none transition-all'
+                  className='w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-primary outline-none transition-all'
                 />
               </div>
               <div className='flex gap-3 mt-6'>

@@ -22,6 +22,6 @@ Recent Activity
 - New case created
 - Document uploaded */
 
-export default function Home() {
+export default function AdminHome() {
   return <div>Main</div>;
 }

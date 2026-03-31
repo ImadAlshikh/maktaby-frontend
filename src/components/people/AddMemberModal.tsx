@@ -112,7 +112,7 @@ export function AddMemberModal({ isOpen, onClose }: AddMemberModalProps) {
               type='text'
               value={form.name}
               onChange={handleChange}
-              className='block w-full rounded-md border border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-3 py-2'
+              className='block w-full rounded-md border border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm px-3 py-2'
               placeholder='أحمد'
             />
           </div>
@@ -126,7 +126,7 @@ export function AddMemberModal({ isOpen, onClose }: AddMemberModalProps) {
               type='text'
               value={form.surname}
               onChange={handleChange}
-              className='block w-full rounded-md border border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-3 py-2'
+              className='block w-full rounded-md border border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm px-3 py-2'
               placeholder='الأحمد'
             />
           </div>
@@ -141,7 +141,7 @@ export function AddMemberModal({ isOpen, onClose }: AddMemberModalProps) {
               type='email'
               value={form.email}
               onChange={handleChange}
-              className='block w-full rounded-md border border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-3 py-2'
+              className='block w-full rounded-md border border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm px-3 py-2'
               placeholder='example@email.com'
             />
           </div>
@@ -156,7 +156,7 @@ export function AddMemberModal({ isOpen, onClose }: AddMemberModalProps) {
               type='tel'
               value={form.phone}
               onChange={handleChange}
-              className='block w-full rounded-md border border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-3 py-2 ltr'
+              className='block w-full rounded-md border border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm px-3 py-2 ltr'
               placeholder='+966501234567'
             />
           </div>
@@ -170,7 +170,7 @@ export function AddMemberModal({ isOpen, onClose }: AddMemberModalProps) {
               type='text'
               value={form.identityNo}
               onChange={handleChange}
-              className='block w-full rounded-md border border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-3 py-2 ltr'
+              className='block w-full rounded-md border border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm px-3 py-2 ltr'
               placeholder='1234567890'
             />
           </div>
@@ -185,7 +185,7 @@ export function AddMemberModal({ isOpen, onClose }: AddMemberModalProps) {
               type='password'
               value={form.password}
               onChange={handleChange}
-              className='block w-full rounded-md border border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-3 py-2'
+              className='block w-full rounded-md border border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm px-3 py-2'
               placeholder='••••••••'
             />
           </div>
@@ -199,7 +199,7 @@ export function AddMemberModal({ isOpen, onClose }: AddMemberModalProps) {
               type='password'
               value={form.passwordConfirm}
               onChange={handleChange}
-              className='block w-full rounded-md border border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm px-3 py-2'
+              className='block w-full rounded-md border border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm px-3 py-2'
               placeholder='••••••••'
             />
           </div>

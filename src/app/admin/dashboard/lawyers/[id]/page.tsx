@@ -34,7 +34,7 @@ export default function LawyerDetailPage({
         <div className='flex justify-between items-start'>
           <Link
             href='/admin/dashboard/lawyers'
-            className='text-primary hover:text-indigo-800 font-medium mb-4 inline-flex items-center gap-2 transition-colors'
+            className='text-primary hover:text-secondary font-medium mb-4 inline-flex items-center gap-2 transition-colors'
           >
             <svg
               className='w-4 h-4 rotate-180'
@@ -89,7 +89,7 @@ export default function LawyerDetailPage({
         <div className='bg-white rounded-xl shadow-sm border border-gray-100 p-6'>
           <h2 className='text-lg font-bold text-gray-900 mb-4 pb-2 border-b border-gray-50 flex items-center gap-2'>
             <svg
-              className='w-5 h-5 text-indigo-500'
+              className='w-5 h-5 text-primary'
               fill='none'
               viewBox='0 0 24 24'
               stroke='currentColor'
@@ -110,7 +110,7 @@ export default function LawyerDetailPage({
               </span>
               <a
                 href={`mailto:${user?.email}`}
-                className='text-gray-900 hover:text-primary transition-colors mt-1 block ltr'
+                className='text-gray-900 hover:text-secondary transition-colors mt-1 block ltr'
               >
                 {user?.email}
               </a>
@@ -121,7 +121,7 @@ export default function LawyerDetailPage({
               </span>
               <a
                 href={`tel:${user?.phone}`}
-                className='text-gray-900 hover:text-primary transition-colors mt-1 block ltr font-medium'
+                className='text-gray-900 hover:text-secondary transition-colors mt-1 block ltr font-medium'
               >
                 {user?.phone || "—"}
               </a>
@@ -142,7 +142,7 @@ export default function LawyerDetailPage({
           <div className='p-6 border-b border-gray-100 bg-gray-50/50'>
             <h2 className='text-lg font-bold text-gray-900 flex items-center gap-2'>
               <svg
-                className='w-5 h-5 text-indigo-500'
+                className='w-5 h-5 text-primary'
                 fill='none'
                 viewBox='0 0 24 24'
                 stroke='currentColor'
@@ -155,7 +155,7 @@ export default function LawyerDetailPage({
                 />
               </svg>
               القضايا المكلف بها
-              <span className='bg-indigo-100 text-primary-dark text-xs px-2 py-0.5 rounded-full'>
+              <span className='bg-gray-100 text-gray-600 text-xs px-2 py-0.5 rounded-full'>
                 {lawyer.cases?.length || 0}
               </span>
             </h2>
@@ -171,7 +171,7 @@ export default function LawyerDetailPage({
                   <div>
                     <Link
                       href={`/admin/dashboard/cases/${c.id}`}
-                      className='font-medium text-gray-900 hover:text-primary transition-colors'
+                      className='font-medium text-gray-900 hover:text-secondary transition-colors'
                     >
                       {c.title}
                     </Link>

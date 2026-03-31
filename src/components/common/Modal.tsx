@@ -28,17 +28,20 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
   if (!isOpen) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className='fixed inset-0 z-50 flex items-center justify-center p-4'>
       {/* Tinted backdrop */}
       <div
-        className="absolute inset-0"
-        style={{ background: "rgba(3, 22, 54, 0.6)", backdropFilter: "blur(4px)" }}
+        className='absolute inset-0'
+        style={{
+          background: "rgba(3, 22, 54, 0.6)",
+          backdropFilter: "blur(4px)",
+        }}
         onClick={onClose}
       />
 
       {/* Glassmorphism panel */}
       <div
-        className="relative w-full max-w-lg flex flex-col"
+        className='relative w-full max-w-lg flex flex-col'
         style={{
           background: "rgba(255, 255, 255, 0.92)",
           backdropFilter: "blur(20px)",
@@ -51,7 +54,7 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
       >
         {/* Header */}
         <div
-          className="flex items-center justify-between"
+          className='flex items-center justify-between'
           style={{ padding: "1.5rem 1.75rem 1.25rem" }}
         >
           <h2
@@ -67,35 +70,56 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
           </h2>
           <button
             onClick={onClose}
-            className="flex items-center justify-center w-8 h-8 transition-colors"
+            className='flex items-center justify-center w-8 h-8 transition-colors'
             style={{
               borderRadius: "var(--radius-md)",
-              color: "var(--on-surface-variant)",
+              color: "var(--primary-variant)",
               border: "none",
               background: "transparent",
               cursor: "pointer",
             }}
-            onMouseEnter={e => (e.currentTarget.style.background = "var(--surface-container-low)")}
-            onMouseLeave={e => (e.currentTarget.style.background = "transparent")}
+            onMouseEnter={(e) =>
+              (e.currentTarget.style.background =
+                "var(--surface-container-low)")
+            }
+            onMouseLeave={(e) =>
+              (e.currentTarget.style.background = "transparent")
+            }
           >
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            <svg
+              className='w-5 h-5'
+              fill='none'
+              viewBox='0 0 24 24'
+              stroke='currentColor'
+            >
+              <path
+                strokeLinecap='round'
+                strokeLinejoin='round'
+                strokeWidth={2}
+                d='M6 18L18 6M6 6l12 12'
+              />
             </svg>
           </button>
         </div>
 
         {/* Subtle tonal separator */}
-        <div style={{ height: "1px", background: "var(--surface-container-high)", margin: "0 1.75rem" }} />
+        <div
+          style={{
+            height: "1px",
+            background: "var(--surface-container-high)",
+            margin: "0 1.75rem",
+          }}
+        />
 
         {/* Body */}
         <div
-          className="overflow-y-auto"
+          className='overflow-y-auto'
           style={{ padding: "1.5rem 1.75rem 2rem" }}
         >
           {children}
         </div>
       </div>
     </div>,
-    document.body
+    document.body,
   );
 }

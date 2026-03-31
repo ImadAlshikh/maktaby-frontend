@@ -24,13 +24,13 @@ export default function AssistantsPage() {
         cell: ({ row }) => (
           <Link
             href={`/admin/dashboard/assistants/${row.original.id}`}
-            className='flex items-center gap-3 hover:text-primary transition-colors group'
+            className='flex items-center gap-3 hover:text-secondary transition-colors group'
           >
             {/* <div className='h-9 w-9 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-sm shrink-0'>
               {row.original.user?.name?.[0]?.toUpperCase() || "A"}
             </div> */}
             <div className='min-w-[150px] max-w-[250px]'>
-              <div className='font-medium group-hover:text-primary truncate'>
+              <div className='font-medium group-hover:text-secondary truncate'>
                 {row.original.user?.name} {row.original.user?.surname}
               </div>
             </div>
@@ -44,7 +44,7 @@ export default function AssistantsPage() {
           <div className='truncate max-w-[200px]'>
             <a
               href={`mailto:${row.original.user?.email}`}
-              className='text-gray-600 hover:text-primary ltr text-sm inline-block w-full truncate'
+              className='text-gray-600 hover:text-secondary ltr text-sm inline-block w-full truncate'
             >
               {row.original.user?.email}
             </a>
@@ -88,7 +88,7 @@ export default function AssistantsPage() {
         </div>
         <button
           onClick={() => router.push("/admin/dashboard/assistants/new")}
-          className='bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg text-sm font-medium shadow-sm transition-all focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 flex items-center gap-2'
+          className='btn-primary'
         >
           <svg
             className='w-5 h-5'

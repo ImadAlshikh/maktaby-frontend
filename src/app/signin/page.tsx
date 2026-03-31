@@ -34,10 +34,7 @@ export default function Signin() {
   return (
     <div
       className='w-full min-h-screen flex items-center justify-center p-4'
-      style={{
-        background: "linear-gradient(150deg, var(--primary-dark) 0%, var(--primary) 60%, #243d6e 100%)",
-        fontFamily: "var(--font-body)",
-      }}
+      style={{ background: "var(--surface)" }}
     >
       <div className='w-full max-w-md'>
         {/* Brand header */}
@@ -45,8 +42,8 @@ export default function Signin() {
           <div
             style={{
               fontFamily: "var(--font-display)",
-              fontSize: "3.5rem",
-              color: "var(--secondary)",
+              fontSize: "3rem",
+              color: "var(--primary)",
               lineHeight: 1,
               marginBottom: "0.75rem",
             }}
@@ -55,9 +52,8 @@ export default function Signin() {
           </div>
           <p
             style={{
-              color: "var(--on-primary-container)",
-              opacity: 0.65,
-              fontSize: "0.9375rem",
+              color: "var(--)",
+              fontSize: "0.875rem",
               letterSpacing: "0.04em",
             }}
           >
@@ -65,11 +61,10 @@ export default function Signin() {
           </p>
         </div>
 
-        {/* Glassmorphism Form Card */}
-        <div className='glass-panel' style={{ padding: "2.5rem" }}>
+        {/* Form Card */}
+        <div className='bg-white border border-gray-100 rounded-xl shadow-sm p-8'>
           <h2
             style={{
-              fontFamily: "var(--font-display)",
               fontSize: "1.5rem",
               color: "var(--primary)",
               fontWeight: 700,
@@ -80,7 +75,7 @@ export default function Signin() {
           </h2>
           <p
             style={{
-              color: "var(--on-surface-variant)",
+              color: "var(--primary)",
               fontSize: "0.875rem",
               marginBottom: "2rem",
             }}
@@ -100,7 +95,11 @@ export default function Signin() {
                   fontSize: "0.875rem",
                 }}
               >
-                <svg className='w-5 h-5 shrink-0 mt-0.5' fill='currentColor' viewBox='0 0 20 20'>
+                <svg
+                  className='w-5 h-5 shrink-0 mt-0.5'
+                  fill='currentColor'
+                  viewBox='0 0 20 20'
+                >
                   <path
                     fillRule='evenodd'
                     d='M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z'
@@ -112,15 +111,7 @@ export default function Signin() {
             )}
 
             <div className='flex flex-col gap-1.5'>
-              <label
-                style={{
-                  fontSize: "0.8125rem",
-                  fontWeight: 500,
-                  color: "var(--primary)",
-                }}
-              >
-                البريد الإلكتروني
-              </label>
+              <label className='label'>البريد الإلكتروني</label>
               <input
                 name='email'
                 type='email'
@@ -131,15 +122,7 @@ export default function Signin() {
             </div>
 
             <div className='flex flex-col gap-1.5'>
-              <label
-                style={{
-                  fontSize: "0.8125rem",
-                  fontWeight: 500,
-                  color: "var(--primary)",
-                }}
-              >
-                كلمة المرور
-              </label>
+              <label className='label'>كلمة المرور</label>
               <input
                 name='password'
                 type='password'
@@ -152,15 +135,17 @@ export default function Signin() {
             <button
               type='submit'
               disabled={signinMutation.isPending}
-              className='btn-seal w-full mt-2'
-              style={{ padding: "0.875rem 1.25rem", fontSize: "1rem" }}
+              className='btn-primary w-full mt-2'
             >
               {signinMutation.isPending ? "جاري التحميل..." : "تسجيل الدخول"}
             </button>
 
             <p
               className='text-center pt-1'
-              style={{ fontSize: "0.875rem", color: "var(--on-surface-variant)" }}
+              style={{
+                fontSize: "0.875rem",
+                color: "var(--primary-variant)",
+              }}
             >
               ليس لديك حساب؟{" "}
               <Link

@@ -79,7 +79,7 @@ export default function CreateClientPage() {
               <input
                 required
                 placeholder='الاسم الأول (مثال: أحمد)'
-                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-primary outline-none'
                 value={formData.name}
                 onChange={(e) =>
                   setFormData({ ...formData, name: e.target.value })
@@ -94,7 +94,7 @@ export default function CreateClientPage() {
               <input
                 required
                 placeholder='اسم العائلة (مثال: الأحمد)'
-                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-primary outline-none'
                 value={formData.surname}
                 onChange={(e) =>
                   setFormData({ ...formData, surname: e.target.value })
@@ -111,7 +111,7 @@ export default function CreateClientPage() {
                 type='email'
                 placeholder='البريد الإلكتروني'
                 dir='ltr'
-                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none text-left'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-primary outline-none text-left'
                 value={formData.email}
                 onChange={(e) =>
                   setFormData({ ...formData, email: e.target.value })
@@ -128,7 +128,7 @@ export default function CreateClientPage() {
                 type='tel'
                 placeholder='رقم الهاتف (+966...)'
                 dir='ltr'
-                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none text-left'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-primary outline-none text-left'
                 value={formData.phone}
                 onChange={(e) =>
                   setFormData({ ...formData, phone: e.target.value })
@@ -144,7 +144,7 @@ export default function CreateClientPage() {
                 required
                 placeholder='رقم الهوية'
                 dir='ltr'
-                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-indigo-500 outline-none text-left'
+                className='w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-2 focus:ring-primary outline-none text-left'
                 value={formData.identityNo}
                 onChange={(e) =>
                   setFormData({ ...formData, identityNo: e.target.value })
