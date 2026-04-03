@@ -11,6 +11,7 @@ import { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { PrimaryButton } from "@/components/buttons/PrimaryButton";
 
 export default function CasesPage() {
   const [rowSelection, setRowSelection] = useState({});
@@ -120,25 +121,26 @@ export default function CasesPage() {
           </p>
         </div>
 
-        <button
+        <PrimaryButton
           onClick={() => router.push("/admin/dashboard/cases/new")}
-          className='btn-primary'
         >
-          <svg
-            className='w-5 h-5'
-            fill='none'
-            viewBox='0 0 24 24'
-            stroke='currentColor'
-          >
-            <path
-              strokeLinecap='round'
-              strokeLinejoin='round'
-              strokeWidth={2}
-              d='M12 4v16m8-8H4'
-            />
-          </svg>
-          إضافة قضية
-        </button>
+          <div className='flex items-center gap-2'>
+            <svg
+              className='w-5 h-5'
+              fill='none'
+              viewBox='0 0 24 24'
+              stroke='currentColor'
+            >
+              <path
+                strokeLinecap='round'
+                strokeLinejoin='round'
+                strokeWidth={2}
+                d='M12 4v16m8-8H4'
+              />
+            </svg>
+            إضافة قضية
+          </div>
+        </PrimaryButton>
       </div>
 
       <div className='bg-white border border-gray-100 rounded-xl shadow-sm'>

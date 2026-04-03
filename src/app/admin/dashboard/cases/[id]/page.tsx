@@ -13,9 +13,12 @@ import {
   useRemoveAssistantMutation,
 } from "@/app/admin/hooks/useCaseTeamMutations";
 import { useLawyersQuery } from "@/app/admin/hooks/useLawyersQuery";
+import { PrimaryButton } from "@/components/buttons/PrimaryButton";
+import { SecondaryButton } from "@/components/buttons/SecondaryButton";
 import { useAssistantsQuery } from "@/app/admin/hooks/useAssistantsQuery";
 import { useUploadCaseFileMutation } from "@/app/admin/hooks/useCaseFileMutations";
 import { useProfileQuery } from "@/app/admin/hooks/useProfileQuery";
+import { FilePreviewGrid } from "@/components/cases/FilePreviewGrid";
 
 export default function CaseDetailsPage({
   params,
@@ -572,13 +575,14 @@ export default function CaseDetailsPage({
                       ))}
                   </select>
                 </div>
-                <button
-                  disabled={!selectedLawyerId || assignLawyer.isPending}
+                <PrimaryButton
+                  disabled={!selectedLawyerId}
                   onClick={handleAssignLawyer}
-                  className='bg-primary text-white px-4 py-2 text-sm rounded-md hover:bg-primary-dark transition-colors disabled:opacity-50 font-medium h-9'
-                >
-                  {assignLawyer.isPending ? "جاري الإضافة..." : "تعيين"}
-                </button>
+                  isPending={assignLawyer.isPending}
+                  text='تعيين'
+                  pendingText='جاري الإضافة...'
+                  className='px-4 py-2 text-sm h-9 font-medium'
+                />
               </div>
 
               {/* Lawyers List */}
@@ -842,16 +846,15 @@ export default function CaseDetailsPage({
                   </div>
                 </div>
                 <div className='flex gap-3 mt-8'>
-                  <button
+                  <PrimaryButton
                     onClick={handleUpload}
-                    disabled={
-                      !fileToUpload || !fileTitle || uploadFile.isPending
-                    }
-                    className='flex-1 bg-primary text-white py-2 rounded-lg font-bold hover:bg-primary-dark disabled:opacity-50 transition-all shadow-md shadow-indigo-100'
-                  >
-                    {uploadFile.isPending ? "جاري الرفع..." : "رفع الآن"}
-                  </button>
-                  <button
+                    disabled={!fileToUpload || !fileTitle}
+                    isPending={uploadFile.isPending}
+                    text='رفع الآن'
+                    pendingText='جاري الرفع...'
+                    className='flex-1 py-2 rounded-lg font-bold shadow-md shadow-indigo-100'
+                  />
+                  <SecondaryButton
                     onClick={() => {
                       setIsUploadModalOpen(false);
                       setFileToUpload(null);
@@ -859,10 +862,9 @@ export default function CaseDetailsPage({
                       setUploadPreviewUrl(null);
                       setUploadTextPreview(null);
                     }}
-                    className='px-6 py-2 border border-gray-200 text-gray-600 rounded-lg hover:bg-gray-50 transition-all font-medium'
-                  >
-                    إلغاء
-                  </button>
+                    text='إلغاء'
+                    className='px-6 py-2 border border-gray-200 text-gray-600 rounded-lg font-medium'
+                  />
                 </div>
               </div>
             </div>
@@ -945,109 +947,10 @@ export default function CaseDetailsPage({
             </div>
           )}
 
-          {caseData.files && caseData.files.length > 0 ? (
-            <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-              {caseData.files.map((file: any) => (
-                <div
-                  key={file.id}
-                  className='flex items-center gap-4 p-4 border border-gray-100 rounded-lg hover:bg-gray-50 hover:border-indigo-100 transition-colors group'
-                >
-                  <div className='shrink-0'>
-                    <div className='w-12 h-12 bg-indigo-50 rounded-lg flex items-center justify-center group-hover:bg-indigo-100 transition-colors'>
-                      <span className='text-primary font-bold text-xs uppercase'>
-                        {file.title?.split(".").pop() ||
-                          file.url?.split(".").pop() ||
-                          "FILE"}
-                      </span>
-                    </div>
-                  </div>
-                  <div className='grow min-w-0'>
-                    <button
-                      onClick={() => handlePreviewFile(file)}
-                      className='font-medium text-gray-900 truncate hover:text-secondary transition-colors text-right block w-full'
-                      title={file.title}
-                    >
-                      {file.title}
-                    </button>
-                    <p className='text-xs text-gray-500 mt-0.5'>
-                      تاريخ الرفع:{" "}
-                      {new Date(file.uploadedAt).toLocaleDateString("ar-SA")}
-                    </p>
-                  </div>
-                  <div className='flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-all'>
-                    <button
-                      onClick={() => handlePreviewFile(file)}
-                      className='p-2 text-gray-500 hover:text-secondary hover:bg-indigo-50 rounded-md transition-all'
-                      title='معاينة'
-                    >
-                      <svg
-                        className='w-5 h-5'
-                        fill='none'
-                        viewBox='0 0 24 24'
-                        stroke='currentColor'
-                      >
-                        <path
-                          strokeLinecap='round'
-                          strokeLinejoin='round'
-                          strokeWidth={2}
-                          d='M15 12a3 3 0 11-6 0 3 3 0 016 0z'
-                        />
-                        <path
-                          strokeLinecap='round'
-                          strokeLinejoin='round'
-                          strokeWidth={2}
-                          d='M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z'
-                        />
-                      </svg>
-                    </button>
-                    <a
-                      href={file.url}
-                      target='_blank'
-                      rel='noreferrer'
-                      className='p-2 text-primary hover:bg-indigo-50 rounded-md transition-all'
-                      title='تحميل'
-                    >
-                      <svg
-                        className='w-5 h-5'
-                        fill='none'
-                        viewBox='0 0 24 24'
-                        stroke='currentColor'
-                      >
-                        <path
-                          strokeLinecap='round'
-                          strokeLinejoin='round'
-                          strokeWidth={2}
-                          d='M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4'
-                        />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className='text-center py-16 bg-gray-50 rounded-xl border border-dashed border-gray-200'>
-              <svg
-                className='mx-auto h-12 w-12 text-gray-400 mb-4'
-                fill='none'
-                viewBox='0 0 24 24'
-                stroke='currentColor'
-              >
-                <path
-                  strokeLinecap='round'
-                  strokeLinejoin='round'
-                  strokeWidth={1}
-                  d='M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z'
-                />
-              </svg>
-              <h3 className='text-sm font-medium text-gray-900'>
-                لا توجد ملفات
-              </h3>
-              <p className='mt-1 text-sm text-gray-500'>
-                ابدأ برفع الملفات المتعلقة بهذه القضية لحفظها في سجلات المكتب.
-              </p>
-            </div>
-          )}
+          <FilePreviewGrid
+            files={caseData.files || []}
+            onPreview={handlePreviewFile}
+          />
         </div>
       )}
     </div>

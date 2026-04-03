@@ -2,6 +2,7 @@
 import { useSigninMutation } from "@/app/admin/hooks/useSigninMutation";
 import React, { useState } from "react";
 import Link from "next/link";
+import { PrimaryButton } from "@/components/buttons/PrimaryButton";
 
 export default function Signin() {
   const signinMutation = useSigninMutation();
@@ -132,13 +133,13 @@ export default function Signin() {
               />
             </div>
 
-            <button
+            <PrimaryButton
               type='submit'
-              disabled={signinMutation.isPending}
-              className='btn-primary w-full mt-2'
-            >
-              {signinMutation.isPending ? "جاري التحميل..." : "تسجيل الدخول"}
-            </button>
+              isPending={signinMutation.isPending}
+              text='تسجيل الدخول'
+              pendingText='جاري التحميل...'
+              className='w-full mt-2 px-6 py-2.5'
+            />
 
             <p
               className='text-center pt-1'

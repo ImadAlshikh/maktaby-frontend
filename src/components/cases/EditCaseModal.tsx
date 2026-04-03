@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { Modal } from "@/components/common/Modal";
+import { PrimaryButton } from "@/components/buttons/PrimaryButton";
+import { SecondaryButton } from "@/components/buttons/SecondaryButton";
 import { useUpdateCaseMutation } from "@/app/admin/hooks/useUpdateCaseMutation";
 import { useCourtsQuery } from "@/app/admin/hooks/useCourtsQuery";
 import { CaseCategory, caseCategoryLabels, CaseStatus } from "@/types";
@@ -176,20 +178,18 @@ export function EditCaseModal({
         </div>
 
         <div className='pt-4 flex justify-end gap-3 border-t'>
-          <button
-            type='button'
+          <SecondaryButton
             onClick={onClose}
-            className='px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50'
-          >
-            إلغاء
-          </button>
-          <button
+            text='إلغاء'
+            className='text-sm font-medium bg-white'
+          />
+          <PrimaryButton
             type='submit'
-            disabled={updateCase.isPending}
-            className='px-4 py-2 text-sm font-medium text-white bg-primary rounded-md hover:bg-primary-dark disabled:opacity-50'
-          >
-            {updateCase.isPending ? "جاري الحفظ..." : "حفظ التغييرات"}
-          </button>
+            isPending={updateCase.isPending}
+            text='حفظ التغييرات'
+            pendingText='جاري الحفظ...'
+            className='px-4 py-2 text-sm font-medium'
+          />
         </div>
       </form>
     </Modal>

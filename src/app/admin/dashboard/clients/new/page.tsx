@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCreateClientMutation } from "@/app/admin/hooks/usePeopleMutations";
+import { PrimaryButton } from "@/components/buttons/PrimaryButton";
+import { SecondaryButton } from "@/components/buttons/SecondaryButton";
 
 export default function CreateClientPage() {
   const router = useRouter();
@@ -156,21 +158,14 @@ export default function CreateClientPage() {
 
         {/* 🔹 Actions */}
         <div className='flex justify-between items-center pt-6 border-t border-gray-200'>
-          <button
-            type='button'
-            onClick={() => router.back()}
-            className='px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50'
-          >
-            رجوع
-          </button>
+          <SecondaryButton onClick={() => router.back()} text='رجوع' />
 
-          <button
+          <PrimaryButton
             type='submit'
-            disabled={createMutation.isPending}
-            className='px-6 py-2.5 bg-primary text-white rounded-md hover:bg-primary-dark disabled:opacity-50'
-          >
-            {createMutation.isPending ? "جاري الإضافة..." : "حفظ العميل"}
-          </button>
+            isPending={createMutation.isPending}
+            text='حفظ العميل'
+            pendingText='جاري الإضافة...'
+          />
         </div>
       </form>
     </div>

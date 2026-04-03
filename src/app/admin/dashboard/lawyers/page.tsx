@@ -2,13 +2,13 @@
 
 import Table from "@/components/common/Table";
 import { useLawyersQuery } from "@/app/admin/hooks/useLawyersQuery";
-import { CreatePersonModal } from "@/components/people/CreatePersonModal";
 import { Lawyer } from "@/types";
 import { useProfileQuery } from "@/app/admin/hooks/useProfileQuery";
 import { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { PrimaryButton } from "@/components/buttons/PrimaryButton";
 
 export default function LawyersPage() {
   const [rowSelection, setRowSelection] = useState({});
@@ -86,25 +86,26 @@ export default function LawyersPage() {
             قائمة المحامين المسجلين في المكتب
           </p>
         </div>
-        <button
+        <PrimaryButton
           onClick={() => router.push("/admin/dashboard/lawyers/new")}
-          className='btn-primary'
         >
-          <svg
-            className='w-5 h-5'
-            fill='none'
-            viewBox='0 0 24 24'
-            stroke='currentColor'
-          >
-            <path
-              strokeLinecap='round'
-              strokeLinejoin='round'
-              strokeWidth={2}
-              d='M12 4v16m8-8H4'
-            />
-          </svg>
-          إضافة محامٍ
-        </button>
+          <div className='flex items-center gap-2'>
+            <svg
+              className='w-5 h-5'
+              fill='none'
+              viewBox='0 0 24 24'
+              stroke='currentColor'
+            >
+              <path
+                strokeLinecap='round'
+                strokeLinejoin='round'
+                strokeWidth={2}
+                d='M12 4v16m8-8H4'
+              />
+            </svg>
+            إضافة محامٍ
+          </div>
+        </PrimaryButton>
       </div>
 
       <div className='bg-white border border-gray-100 rounded-xl shadow-sm'>

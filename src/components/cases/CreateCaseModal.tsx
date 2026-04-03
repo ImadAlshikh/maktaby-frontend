@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { CaseCategory } from "@/types";
 import { Modal } from "@/components/common/Modal";
+import { PrimaryButton } from "@/components/buttons/PrimaryButton";
+import { SecondaryButton } from "@/components/buttons/SecondaryButton";
 import { useCreateCaseMutation } from "@/app/admin/hooks/useCreateCaseMutation";
 import { useClientsQuery } from "@/app/admin/hooks/useClientsQuery";
 import { useLawyersQuery } from "@/app/admin/hooks/useLawyersQuery";
@@ -197,20 +199,18 @@ export function CreateCaseModal({ isOpen, onClose }: CreateCaseModalProps) {
         </div>
 
         <div className='pt-4 flex justify-end gap-3 border-t'>
-          <button
-            type='button'
+          <SecondaryButton
             onClick={onClose}
-            className='px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 shadow-[0_4px_14px_0_rgb(0,0,0,5%)] transition-colors'
-          >
-            إلغاء
-          </button>
-          <button
+            text='إلغاء'
+            className='text-sm font-medium bg-white shadow-[0_4px_14px_0_rgb(0,0,0,5%)] transition-colors'
+          />
+          <PrimaryButton
             type='submit'
-            disabled={createMutation.isPending}
-            className='px-4 py-2 text-sm font-medium text-white bg-primary rounded-md hover:bg-primary-dark shadow-[0_4px_14px_0_rgb(0,118,255,39%)] transition-transform hover:-translate-y-0.5'
-          >
-            {createMutation.isPending ? "جاري الإضافة..." : "حفظ القضية"}
-          </button>
+            isPending={createMutation.isPending}
+            text='حفظ القضية'
+            pendingText='جاري الإضافة...'
+            className='px-4 py-2 text-sm font-medium shadow-[0_4px_14px_0_rgb(0,118,255,39%)] transition-transform hover:-translate-y-0.5'
+          />
         </div>
       </form>
     </Modal>

@@ -4,6 +4,7 @@ import { useProfileQuery } from "@/app/admin/hooks/useProfileQuery";
 import { queryClient } from "@/app/layout";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { SearchBar } from "@/components/common/SearchBar";
 
 export default function Header() {
   const { data: user } = useProfileQuery();
@@ -23,7 +24,7 @@ export default function Header() {
 
   return (
     <header
-      className='min-h-16 px-8 flex items-center justify-between z-10'
+      className='min-h-16 px-8 flex items-center justify-between gap-6 z-10'
       style={{
         background: "var(--surface-container-lowest)",
         boxShadow: "var(--shadow-sm)",
@@ -47,6 +48,11 @@ export default function Header() {
             <span>{activeTenant.name}</span>
           </div>
         )}
+      </div>
+
+      {/* Search Bar */}
+      <div className='flex-1 max-w-md'>
+        <SearchBar placeholder='ابحث عن قضايا، عملاء، أو محامين...' />
       </div>
 
       {/* User info + Logout */}

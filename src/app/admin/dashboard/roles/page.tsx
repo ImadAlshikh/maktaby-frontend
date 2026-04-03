@@ -10,6 +10,8 @@ import { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { TenantRole } from "@/app/admin/hooks/useRBAC";
+import { PrimaryButton } from "@/components/buttons/PrimaryButton";
+import { SecondaryButton } from "@/components/buttons/SecondaryButton";
 
 export default function RolesPage() {
   const { data: roles, isLoading } = useTenantRolesQuery();
@@ -85,22 +87,24 @@ export default function RolesPage() {
             إدارة أدوار المستخدمين وتخصيص الصلاحيات لكل دور
           </p>
         </div>
-        <button onClick={() => setIsModalOpen(true)} className='btn-primary'>
-          <svg
-            className='w-5 h-5'
-            fill='none'
-            viewBox='0 0 24 24'
-            stroke='currentColor'
-          >
-            <path
-              strokeLinecap='round'
-              strokeLinejoin='round'
-              strokeWidth={2}
-              d='M12 4v16m8-8H4'
-            />
-          </svg>
-          إنشاء دور جديد
-        </button>
+        <PrimaryButton onClick={() => setIsModalOpen(true)}>
+          <div className='flex items-center gap-2'>
+            <svg
+              className='w-5 h-5'
+              fill='none'
+              viewBox='0 0 24 24'
+              stroke='currentColor'
+            >
+              <path
+                strokeLinecap='round'
+                strokeLinejoin='round'
+                strokeWidth={2}
+                d='M12 4v16m8-8H4'
+              />
+            </svg>
+            إضافة دور
+          </div>{" "}
+        </PrimaryButton>
       </div>
 
       <div className='bg-white border border-gray-100 rounded-xl shadow-sm'>
@@ -132,19 +136,19 @@ export default function RolesPage() {
                 />
               </div>
               <div className='flex gap-3 mt-6'>
-                <button
+                <PrimaryButton
                   onClick={handleCreateRole}
-                  disabled={createRole.isPending || !newRoleName.trim()}
-                  className='flex-1 bg-primary text-white py-2 rounded-lg font-medium hover:bg-primary-dark transition-all disabled:opacity-50'
-                >
-                  {createRole.isPending ? "جاري الإنشاء..." : "إنشاء الدور"}
-                </button>
-                <button
+                  disabled={!newRoleName.trim()}
+                  isPending={createRole.isPending}
+                  text='إنشاء الدور'
+                  pendingText='جاري الإنشاء...'
+                  className='flex-1 py-2 rounded-lg font-medium'
+                />
+                <SecondaryButton
                   onClick={() => setIsModalOpen(false)}
-                  className='flex-1 bg-gray-100 text-gray-700 py-2 rounded-lg font-medium hover:bg-gray-200 transition-all'
-                >
-                  إلغاء
-                </button>
+                  text='إلغاء'
+                  className='flex-1 bg-gray-100 text-gray-700 py-2 rounded-lg font-medium hover:bg-gray-200'
+                />
               </div>
             </div>
           </div>

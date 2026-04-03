@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useCreateTenantMutation } from "@/app/admin/hooks/useCreateTenantMutation";
+import { PrimaryButton } from "@/components/buttons/PrimaryButton";
 
 export default function Signup() {
   const createTenant = useCreateTenantMutation();
@@ -226,13 +227,13 @@ export default function Signup() {
             </div>
 
             {/* Submit */}
-            <button
+            <PrimaryButton
               type='submit'
-              disabled={createTenant.isPending}
-              className='btn-primary w-full mt-2'
-            >
-              {createTenant.isPending ? "جاري الإنشاء..." : "إنشاء المكتب"}
-            </button>
+              isPending={createTenant.isPending}
+              text='إنشاء المكتب'
+              pendingText='جاري الإنشاء...'
+              className='w-full mt-2 px-6 py-2.5'
+            />
 
             <p
               className='text-center pt-1'

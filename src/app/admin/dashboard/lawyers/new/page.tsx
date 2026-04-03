@@ -6,6 +6,8 @@ import { useCreateLawyerMutation } from "@/app/admin/hooks/usePeopleMutations";
 import { useTenantRolesQuery } from "@/app/admin/hooks/useTenantRolesQuery";
 import { useCasesQuery } from "@/app/admin/hooks/useCasesQuery";
 import { useAssignLawyerMutation } from "@/app/admin/hooks/useCaseTeamMutations";
+import { PrimaryButton } from "@/components/buttons/PrimaryButton";
+import { SecondaryButton } from "@/components/buttons/SecondaryButton";
 
 export default function CreateLawyerPage() {
   const router = useRouter();
@@ -221,21 +223,14 @@ export default function CreateLawyerPage() {
 
         {/* 🔹 Actions */}
         <div className='flex justify-between items-center pt-6 border-t border-gray-200'>
-          <button
-            type='button'
-            onClick={() => router.back()}
-            className='px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50'
-          >
-            رجوع
-          </button>
+          <SecondaryButton onClick={() => router.back()} text='رجوع' />
 
-          <button
+          <PrimaryButton
             type='submit'
-            disabled={createMutation.isPending}
-            className='px-6 py-2.5 bg-primary text-white rounded-md hover:bg-primary-dark'
-          >
-            {createMutation.isPending ? "جاري الحفظ..." : "حفظ بيانات المحامي"}
-          </button>
+            isPending={createMutation.isPending}
+            text='حفظ بيانات المحامي'
+            pendingText='جاري الحفظ...'
+          />
         </div>
       </form>
     </div>
