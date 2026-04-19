@@ -11,12 +11,13 @@ export default function Sidebar() {
   };
 
   const sections: Section[] = [
-    { name: "الرئيسية",   route: "/admin/dashboard",            icon: "⊞" },
-    { name: "المحامين",   route: "/admin/dashboard/lawyers",    icon: "⚖" },
-    { name: "المساعدين",  route: "/admin/dashboard/assistants", icon: "👤" },
-    { name: "القضايا",    route: "/admin/dashboard/cases",      icon: "📁" },
-    { name: "العملاء",    route: "/admin/dashboard/clients",    icon: "🤝" },
-    { name: "الأدوار والصلاحيات", route: "/admin/dashboard/roles", icon: "🛡️" },
+    { name: "الرئيسية", route: "/dashboard", icon: "⊞" },
+    { name: "المحامين", route: "/dashboard/lawyers", icon: "⚖" },
+    { name: "المساعدين", route: "/dashboard/assistants", icon: "👤" },
+    { name: "القضايا", route: "/dashboard/cases", icon: "📁" },
+    { name: "العملاء", route: "/dashboard/clients", icon: "🤝" },
+    { name: "القوالب", route: "/dashboard/templates", icon: "📧" },
+    { name: "الأدوار والصلاحيات", route: "/dashboard/roles", icon: "🛡️" },
   ];
 
   return (
@@ -52,7 +53,13 @@ export default function Sidebar() {
       </div>
 
       {/* Divider line */}
-      <div style={{ height: "1px", background: "rgba(200,214,245,0.12)", margin: "0 1.5rem" }} />
+      <div
+        style={{
+          height: "1px",
+          background: "rgba(200,214,245,0.12)",
+          margin: "0 1.5rem",
+        }}
+      />
 
       {/* Navigation */}
       <nav className='flex flex-col px-4 gap-1 mt-6 flex-1'>
@@ -60,7 +67,7 @@ export default function Sidebar() {
           const isActive =
             pathname === section.route ||
             (pathname?.startsWith(section.route) &&
-              section.route !== "/admin/dashboard");
+              section.route !== "/dashboard");
 
           return (
             <Link
@@ -69,7 +76,9 @@ export default function Sidebar() {
               className='relative flex items-center gap-3 px-4 py-3 transition-all duration-200'
               style={{
                 borderRadius: "var(--radius-lg)",
-                color: isActive ? "var(--secondary)" : "var(--on-primary-container)",
+                color: isActive
+                  ? "var(--secondary)"
+                  : "var(--on-primary-container)",
                 fontWeight: isActive ? 600 : 400,
                 fontSize: "0.9375rem",
                 background: isActive ? "rgba(197,160,89,0.1)" : "transparent",
@@ -87,7 +96,9 @@ export default function Sidebar() {
                   }}
                 />
               )}
-              <span style={{ opacity: 0.7, fontSize: "1rem" }}>{section.icon}</span>
+              <span style={{ opacity: 0.7, fontSize: "1rem" }}>
+                {section.icon}
+              </span>
               {section.name}
             </Link>
           );

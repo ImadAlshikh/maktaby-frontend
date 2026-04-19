@@ -4,8 +4,8 @@ import { useState, useEffect } from "react";
 import { Modal } from "@/components/common/Modal";
 import { PrimaryButton } from "@/components/buttons/PrimaryButton";
 import { SecondaryButton } from "@/components/buttons/SecondaryButton";
-import { useUpdateCaseMutation } from "@/app/admin/hooks/useUpdateCaseMutation";
-import { useCourtsQuery } from "@/app/admin/hooks/useCourtsQuery";
+import { useUpdateCaseMutation } from "@/app/(protected)/hooks/useUpdateCaseMutation";
+import { useCourtsQuery } from "@/app/(protected)/hooks/useCourtsQuery";
 import { CaseCategory, caseCategoryLabels, CaseStatus } from "@/types";
 
 interface EditCaseModalProps {

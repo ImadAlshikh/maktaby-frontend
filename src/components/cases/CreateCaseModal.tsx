@@ -5,11 +5,11 @@ import { CaseCategory } from "@/types";
 import { Modal } from "@/components/common/Modal";
 import { PrimaryButton } from "@/components/buttons/PrimaryButton";
 import { SecondaryButton } from "@/components/buttons/SecondaryButton";
-import { useCreateCaseMutation } from "@/app/admin/hooks/useCreateCaseMutation";
-import { useClientsQuery } from "@/app/admin/hooks/useClientsQuery";
-import { useLawyersQuery } from "@/app/admin/hooks/useLawyersQuery";
-import { useCourtsQuery } from "@/app/admin/hooks/useCourtsQuery";
-import { useProfileQuery } from "@/app/admin/hooks/useProfileQuery";
+import { useCreateCaseMutation } from "@/app/(protected)/hooks/useCreateCaseMutation";
+import { useClientsQuery } from "@/app/(protected)/hooks/useClientsQuery";
+import { useLawyersQuery } from "@/app/(protected)/hooks/useLawyersQuery";
+import { useCourtsQuery } from "@/app/(protected)/hooks/useCourtsQuery";
+import { useProfileQuery } from "@/app/(protected)/hooks/useProfileQuery";
 
 interface CreateCaseModalProps {
   isOpen: boolean;

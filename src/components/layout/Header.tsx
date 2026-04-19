@@ -1,6 +1,6 @@
 "use client";
 
-import { useProfileQuery } from "@/app/admin/hooks/useProfileQuery";
+import { useProfileQuery } from "@/app/(protected)/hooks/useProfileQuery";
 import { queryClient } from "@/app/layout";
 import { useRouter } from "next/navigation";
 import { useState } from "react";

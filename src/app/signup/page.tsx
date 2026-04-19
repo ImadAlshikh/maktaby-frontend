@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { useCreateTenantMutation } from "@/app/admin/hooks/useCreateTenantMutation";
+import { useCreateTenantMutation } from "@/app/(protected)/hooks/useCreateTenantMutation";
 import { PrimaryButton } from "@/components/buttons/PrimaryButton";
 
 export default function Signup() {

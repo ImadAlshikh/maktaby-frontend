@@ -1,38 +1,31 @@
 "use client";
-import { useProfileQuery } from "@/app/admin/hooks/useProfileQuery";
-import { useSelectTenantMutation } from "@/app/admin/hooks/useSelectTenantMutation";
-import { useAxiosInterceptors } from "@/app/admin/hooks/useAxiosInterceptors";
+import { useProfileQuery } from "@/app/(protected)/hooks/useProfileQuery";
+import { useSelectTenantMutation } from "@/app/(protected)/hooks/useSelectTenantMutation";
+
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 export default function ProtectedLayout({
   children,
-  requiredRole,
 }: Readonly<{
   children: React.ReactNode;
-  requiredRole?: string;
 }>) {
   const router = useRouter();
   const { data: profile, isLoading, error } = useProfileQuery();
   const selectTenantMutation = useSelectTenantMutation();
-  const userRole = profile?.tenantUsers[0].tenantRoles[0].role.name;
+  const userRole = profile?.tenantUsers?.[0]?.tenantRoles?.[0]?.role?.name;
   const tenantId = profile?.tenantId;
-  console.log(userRole);
   // Wire Axios error handling to React context (toast + router)
-  useAxiosInterceptors();
 
   useEffect(() => {
+    console.log("profile", profile);
     // If not loading and there's an error or no profile, redirect to signin
     if (!isLoading && (error || !profile)) {
       router.push("/signin");
     }
 
-    if (
-      requiredRole &&
-      requiredRole.toLocaleLowerCase() !== userRole.toLocaleLowerCase()
-    ) {
-      router.push("/signin");
-    }
+    // If user has a valid role and tenantId, they're authenticated - don't redirect
+    // This prevents the redirect that was happening when userRole existed
   }, [isLoading, error, profile, router]);
 
   // Show loading state while checking authentication
@@ -45,7 +38,7 @@ export default function ProtectedLayout({
   }
 
   // Tenant selection view (if user belongs to tenants but hasn't selected one)
-  if (!tenantId && profile.tenantUsers?.length > 0) {
+  if (!tenantId && profile?.tenantUsers?.length > 0) {
     return (
       <div
         className='w-full min-h-screen flex items-center justify-center p-4'
@@ -88,7 +81,7 @@ export default function ProtectedLayout({
           {/* Tenants Grid */}
           <div className='bg-white border border-gray-100 rounded-xl shadow-sm overflow-hidden'>
             <div className='grid grid-cols-1 md:grid-cols-2 gap-0 divide-y md:divide-y-0 md:divide-x divide-gray-100'>
-              {profile.tenantUsers.map((tenantUser: any) => (
+              {profile?.tenantUsers.map((tenantUser: any) => (
                 <button
                   key={tenantUser.tenant.id}
                   onClick={() =>

@@ -1,5 +1,5 @@
 "use client";
-import { useSigninMutation } from "@/app/admin/hooks/useSigninMutation";
+import { useSigninMutation } from "@/app/(protected)/hooks/useSigninMutation";
 import React, { useState } from "react";
 import Link from "next/link";
 import { PrimaryButton } from "@/components/buttons/PrimaryButton";
